@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The database: LiteDB, an embedded database (one file, no server, no SQL) -->
+    <PackageReference Include="LiteDB" Version="5.0.*" />
+  </ItemGroup>
+
+</Project>
