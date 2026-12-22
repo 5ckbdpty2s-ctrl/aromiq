@@ -1,4 +1,3 @@
-
 using System.ComponentModel.DataAnnotations;
 
 namespace PerfumeApi.Models;
@@ -37,6 +36,12 @@ public class Perfume
         ErrorMessage = "Category must be Men, Women, Unisex, or Musk."
     )]
     public string Gender { get; set; } = "Unisex";
+
+    // Selected by the admin as the best perfume in store.
+    public bool IsBestInStore { get; set; } = false;
+
+    // True when this is an original/authentic branded perfume.
+    public bool IsOriginal { get; set; } = false;
 
     [MinLength(1)]
     public List<PerfumeSize> Sizes { get; set; } = new();

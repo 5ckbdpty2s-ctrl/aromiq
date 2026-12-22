@@ -1,5 +1,7 @@
 
-/* ===== AROMIQ PERFUMES - GLOBAL THEME ===== */
+/* =========================================================
+   AROMIQ PERFUMES - COMPLETE GLOBAL THEME
+========================================================= */
 
 :root {
   --bg: #fcf8f5;
@@ -22,7 +24,9 @@
   --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 
-/* ===== GLOBAL ===== */
+/* =========================================================
+   GLOBAL
+========================================================= */
 
 * {
   box-sizing: border-box;
@@ -31,6 +35,7 @@
 html {
   min-height: 100%;
   background-color: #f8f0e7;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -44,15 +49,12 @@ body {
   isolation: isolate;
 }
 
-/* ===== RESPONSIVE BACKGROUND ===== */
-
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-
   background-color: #f8f0e7;
   background-image: url("/images/WhatsApp%20Image%202026-12-19%20at%201.33.12%20AM.jpeg");
   background-repeat: no-repeat;
@@ -60,37 +62,26 @@ body::before {
   background-size: cover;
 }
 
-/* Desktop */
-@media (min-width: 1025px) {
-  body::before {
-    background-position: center center;
-    background-size: cover;
-  }
-}
-
-/* Tablet */
-@media (min-width: 601px) and (max-width: 1024px) {
-  body::before {
-    background-position: center center;
-    background-size: cover;
-  }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  body::before {
-    background-position: center top;
-    background-size: cover;
-  }
-}
-
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--serif);
   font-weight: 600;
   color: var(--ink);
 }
 
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
 .container {
+  width: 100%;
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 22px;
@@ -102,16 +93,20 @@ main.container {
   min-height: 72vh;
 }
 
-/* ===== HEADER ===== */
+/* =========================================================
+   HEADER
+========================================================= */
 
 .header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-  padding: 12px 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(140, 63, 100, 0.12);
+  padding: 14px 0;
+  box-shadow: 0 5px 25px rgba(60, 30, 45, 0.045);
 }
 
 .header-inner {
@@ -119,7 +114,7 @@ main.container {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 15px 25px;
 }
 
 .brand-block {
@@ -128,24 +123,34 @@ main.container {
 
 .header h1 {
   margin: 0;
-  font-size: 28px;
-  letter-spacing: 6px;
-  text-transform: uppercase;
+  font-family: var(--serif);
+  font-size: 27px;
+  letter-spacing: 5px;
+  font-weight: 700;
   color: var(--plum);
+  text-transform: uppercase;
 }
 
 .tagline {
-  margin: 4px 0 0;
-  font-size: 11px;
-  letter-spacing: 2px;
+  margin: 6px 0 0;
+  font-size: 9px;
+  letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--muted);
 }
 
+.header-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .nav-list {
   display: flex;
+  align-items: center;
   list-style: none;
-  gap: 4px;
+  gap: 7px;
   margin: 0;
   padding: 0;
   flex-wrap: wrap;
@@ -153,56 +158,71 @@ main.container {
 
 .nav-list a {
   display: block;
+  position: relative;
   color: var(--ink-soft);
   text-decoration: none;
-  padding: 8px 15px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-  transition: background 0.2s, color 0.2s;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.25s ease;
 }
 
 .nav-list a:hover {
   background: var(--blush);
   color: var(--plum);
+  transform: translateY(-1px);
 }
 
 .nav-list a.active {
   background: var(--plum);
-  color: #fff;
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(140, 63, 100, 0.2);
 }
 
-/* ===== HERO ===== */
+.lab-nav-link {
+  display: inline-block;
+  padding: 10px 19px;
+  border-radius: 30px;
+  background: var(--plum);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(140, 63, 100, 0.18);
+  transition: all 0.25s ease;
+}
 
+.lab-nav-link:hover {
+  background: var(--plum-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   HERO / HOME PAGE
+========================================================= */
 
 .hero {
   position: relative;
   overflow: hidden;
   text-align: center;
+  min-height: 300px;
   padding: 100px 22px;
   margin-bottom: 52px;
   border-radius: 28px;
-
   background-image:
     linear-gradient(
-      rgba(255, 248, 250, 0.55),
-      rgba(255, 248, 250, 0.55)
+      rgba(255, 248, 250, 0.45),
+      rgba(255, 248, 250, 0.45)
     ),
-    url("/images/WhatsApp Image 2026-12-19 at 12.15.57 PM (1)");
-
+    url("/images/WhatsApp%20Image%202026-12-19%20at%2012.15.57%20PM%20(1).jpeg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .hero {
-    padding: 65px 18px;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-  }
 }
 
 .hero::after {
@@ -214,6 +234,7 @@ main.container {
   top: -110px;
   border-radius: 50%;
   border: 2px solid rgba(140, 63, 100, 0.15);
+  pointer-events: none;
 }
 
 .hero .eyebrow {
@@ -252,7 +273,9 @@ main.container {
   background: linear-gradient(90deg, var(--blush-deep), transparent);
 }
 
-/* ===== BUTTONS ===== */
+/* =========================================================
+   BUTTONS - ORIGINAL COLORS
+========================================================= */
 
 .btn,
 .btn-danger,
@@ -271,12 +294,13 @@ main.container {
 
 .btn {
   background: var(--plum);
-  color: #fff;
+  color: #ffffff;
   border: 1px solid var(--plum);
 }
 
 .btn:hover {
   background: var(--plum-dark);
+  color: #ffffff;
   box-shadow: 0 6px 16px rgba(140, 63, 100, 0.3);
 }
 
@@ -291,11 +315,13 @@ main.container {
 
 .btn-added {
   background: var(--ok);
-  border-color: var(--ok);
+  color: #ffffff;
+  border: 1px solid var(--ok);
 }
 
 .btn-added:hover {
   background: var(--ok);
+  color: #ffffff;
   box-shadow: none;
 }
 
@@ -308,16 +334,19 @@ main.container {
 
 .btn-disabled:hover {
   background: #efe7ea;
+  color: var(--muted);
   box-shadow: none;
 }
 
 .btn-whatsapp {
   background: #1fa855;
-  border-color: #1fa855;
+  color: #ffffff;
+  border: 1px solid #1fa855;
 }
 
 .btn-whatsapp:hover {
   background: #178a45;
+  color: #ffffff;
   box-shadow: 0 6px 16px rgba(31, 168, 85, 0.3);
 }
 
@@ -333,7 +362,7 @@ main.container {
 
 .btn-danger:hover {
   background: var(--danger);
-  color: #fff;
+  color: #ffffff;
   border-color: var(--danger);
 }
 
@@ -347,6 +376,7 @@ main.container {
 
 .btn-outline:hover {
   background: var(--blush);
+  color: var(--plum);
 }
 
 .btn-icon {
@@ -354,7 +384,7 @@ main.container {
   height: 40px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: #fff;
+  background: #ffffff;
   font-size: 20px;
   color: var(--danger);
   cursor: pointer;
@@ -369,7 +399,9 @@ main.container {
   cursor: not-allowed;
 }
 
-/* ===== SEARCH ===== */
+/* =========================================================
+   SEARCH
+========================================================= */
 
 .search {
   width: 100%;
@@ -379,7 +411,7 @@ main.container {
   border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 15px;
-  background: #fff;
+  background: #ffffff;
   box-shadow: var(--shadow);
 }
 
@@ -392,7 +424,9 @@ main.container {
   border-color: var(--plum);
 }
 
-/* ===== PRODUCT CARDS ===== */
+/* =========================================================
+   PRODUCT CARDS
+========================================================= */
 
 .grid {
   display: grid;
@@ -401,7 +435,7 @@ main.container {
 }
 
 .card {
-  background: var(--card);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -439,6 +473,7 @@ main.container {
   display: flex;
   flex-direction: column;
   flex: 1;
+  background: #ffffff;
 }
 
 .card h3 {
@@ -473,7 +508,7 @@ main.container {
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: #ffffff;
   font-size: 13px;
   font-family: inherit;
   cursor: pointer;
@@ -488,7 +523,7 @@ main.container {
 
 .size-btn.active {
   background: var(--plum);
-  color: #fff;
+  color: #ffffff;
   border-color: var(--plum);
 }
 
@@ -516,14 +551,66 @@ main.container {
   color: var(--danger);
 }
 
-/* ===== FORMS ===== */
+/* =========================================================
+   BEST PERFUME IN STORE
+========================================================= */
+
+.best-perfume-section {
+  padding: 55px 20px;
+  margin: 35px 0;
+  text-align: center;
+  background: linear-gradient(135deg, #fcf8f5, #f6e6ec);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.best-perfume-heading {
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+.best-perfume-heading .section-title {
+  justify-content: center;
+}
+
+.best-perfume-heading > p:last-child {
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+.best-perfume-card {
+  max-width: 360px;
+  margin: 0 auto;
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.best-perfume-label {
+  display: inline-block;
+  background: var(--plum);
+  color: #ffffff;
+  padding: 9px 22px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+/* =========================================================
+   FORMS
+========================================================= */
 
 .form {
   display: flex;
   flex-direction: column;
   gap: 8px;
   max-width: 580px;
-  background: #fff;
+  background: #ffffff;
   padding: 30px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -640,7 +727,9 @@ main.container {
   font-weight: 600;
 }
 
-/* ===== CART ===== */
+/* =========================================================
+   CART
+========================================================= */
 
 .cart {
   display: grid;
@@ -660,7 +749,7 @@ main.container {
   grid-template-columns: 72px 1fr auto auto 36px;
   gap: 16px;
   align-items: center;
-  background: #fff;
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 14px 16px;
@@ -735,7 +824,7 @@ main.container {
   height: 34px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: #fff;
+  background: #ffffff;
   color: var(--danger);
   font-size: 18px;
   cursor: pointer;
@@ -748,7 +837,7 @@ main.container {
 .summary {
   position: sticky;
   top: 96px;
-  background: #fff;
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px;
@@ -785,7 +874,9 @@ main.container {
   width: 100%;
 }
 
-/* ===== ABOUT ===== */
+/* =========================================================
+   ABOUT
+========================================================= */
 
 .about-text {
   max-width: 640px;
@@ -805,7 +896,9 @@ main.container {
   margin: 0 0 6px;
 }
 
-/* ===== WHATSAPP ===== */
+/* =========================================================
+   WHATSAPP
+========================================================= */
 
 .wa-float {
   position: fixed;
@@ -813,7 +906,7 @@ main.container {
   bottom: 20px;
   z-index: 40;
   background: #1fa855;
-  color: #fff;
+  color: #ffffff;
   text-decoration: none;
   padding: 13px 20px;
   border-radius: 999px;
@@ -825,10 +918,13 @@ main.container {
 
 .wa-float:hover {
   background: #178a45;
+  color: #ffffff;
   transform: translateY(-2px);
 }
 
-/* ===== FOOTER ===== */
+/* =========================================================
+   FOOTER
+========================================================= */
 
 .footer {
   text-align: center;
@@ -843,33 +939,9 @@ main.container {
   margin: 0;
 }
 
-/* ===== NAVIGATION ===== */
-
-.header-navigation {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.lab-nav-link {
-  display: inline-block;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: var(--plum);
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.lab-nav-link:hover {
-  background: var(--plum-dark);
-  color: white;
-}
-
-/* ===== PERFUMES PAGE ===== */
+/* =========================================================
+   PERFUMES PAGE
+========================================================= */
 
 .perfumes-page {
   padding-bottom: 60px;
@@ -903,7 +975,9 @@ main.container {
   padding: 40px 15px;
 }
 
-/* ===== CATEGORY FILTERS ===== */
+/* =========================================================
+   CATEGORY FILTERS
+========================================================= */
 
 .perfume-filters {
   display: flex;
@@ -930,7 +1004,7 @@ main.container {
   padding: 11px 25px;
   border: 1px solid #eadfe4;
   border-radius: 30px;
-  background: white;
+  background: #ffffff;
   color: #30232c;
   cursor: pointer;
   font-size: 14px;
@@ -941,12 +1015,484 @@ main.container {
 .category-filter.active {
   background: #874664;
   border-color: #874664;
-  color: white;
+  color: #ffffff;
 }
 
-/* ===== TABLET ===== */
+/* =========================================================
+   MY PERFUME LAB - PREMIUM HOME PROMOTION
+========================================================= */
 
-@media (max-width: 1024px) {
+/* =========================================
+   AROMIQ - PREMIUM MY PERFUME LAB HOMEPAGE
+========================================= */
+
+.home-lab {
+  position: relative;
+  width: 100%;
+  margin: 65px 0;
+  padding: 75px 45px;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      circle at 78% 45%,
+      rgba(174, 112, 137, 0.22),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #24151f 0%, #482438 55%, #291722 100%);
+  color: #fff;
+  box-shadow: 0 20px 55px rgba(54, 27, 42, 0.18);
+}
+
+.home-lab::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(200, 155, 123, 0.25);
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+.home-lab-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1150px;
+  min-height: 390px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.home-lab-text {
+  max-width: 570px;
+  padding: 20px 0;
+}
+
+.home-lab-eyebrow {
+  margin: 0 0 23px;
+  color: #d9ad91;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  line-height: 1.8;
+}
+
+.home-lab-text h2 {
+  margin: 0;
+  color: #fffaf6;
+  font-family: var(--serif);
+  font-size: clamp(43px, 5.5vw, 70px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.home-lab-divider {
+  width: 65px;
+  height: 2px;
+  margin: 27px 0;
+  background: #c89b7b;
+}
+
+.home-lab-description {
+  max-width: 470px;
+  margin: 0 0 32px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 15px;
+  line-height: 1.95;
+  font-weight: 400;
+}
+
+.home-lab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  min-height: 54px;
+  padding: 0 25px;
+  background: #c89b7b;
+  color: #281923;
+  border: 1px solid #c89b7b;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  transition: all 0.3s ease;
+}
+
+.home-lab-btn:hover {
+  background: transparent;
+  color: #e6c3a9;
+  border-color: #e6c3a9;
+  transform: translateY(-3px);
+}
+
+.home-lab-arrow {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.home-lab-btn:hover .home-lab-arrow {
+  transform: translateX(5px);
+}
+
+.home-lab-note {
+  margin: 27px 0 0;
+  color: rgba(230, 195, 169, 0.65);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+/* Decorative perfume illustration */
+
+.home-lab-decoration {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-lab-orbit {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(200, 155, 123, 0.28);
+  border-radius: 50%;
+}
+
+.home-lab-orbit-one {
+  transform: rotate(-25deg) scaleX(0.8);
+}
+
+.home-lab-orbit-two {
+  width: 250px;
+  height: 350px;
+  transform: rotate(35deg);
+  border-color: rgba(200, 155, 123, 0.16);
+}
+
+.home-lab-bottle {
+  position: relative;
+  z-index: 2;
+  width: 165px;
+  height: 225px;
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.3));
+}
+
+.home-lab-bottle-cap {
+  width: 47px;
+  height: 35px;
+  background: linear-gradient(
+    90deg,
+    #9a6b50,
+    #e4c4a5,
+    #a97858
+  );
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: inset 0 0 5px rgba(255,255,255,0.3);
+}
+
+.home-lab-bottle-neck {
+  width: 39px;
+  height: 22px;
+  background: linear-gradient(
+    90deg,
+    #c89b7b,
+    #f0d8bd,
+    #b17e5e
+  );
+}
+
+.home-lab-bottle-body {
+  position: relative;
+  width: 155px;
+  height: 165px;
+  margin-top: -1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  border: 2px solid rgba(235, 199, 167, 0.75);
+  border-radius: 20px 20px 27px 27px;
+  background: linear-gradient(
+    115deg,
+    rgba(225, 187, 161, 0.25),
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(170, 107, 117, 0.3)
+  );
+  box-shadow:
+    inset 8px 0 15px rgba(255,255,255,0.09),
+    inset -8px 0 15px rgba(0,0,0,0.08);
+  backdrop-filter: blur(4px);
+}
+
+.home-lab-bottle-brand {
+  color: #f1d4ba;
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.home-lab-bottle-line {
+  width: 42px;
+  height: 1px;
+  background: #d7ad8d;
+}
+
+.home-lab-bottle-small {
+  color: rgba(255, 235, 218, 0.8);
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+
+.home-lab-side-text {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  color: rgba(230, 195, 169, 0.65);
+  font-size: 8px;
+  letter-spacing: 3px;
+  writing-mode: vertical-rl;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .home-lab {
+    margin: 40px 0;
+    padding: 45px 25px;
+    border-radius: 18px;
+  }
+
+  .home-lab-inner {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .home-lab-text {
+    margin: 0 auto;
+    padding: 10px 0;
+  }
+
+  .home-lab-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+
+  .home-lab-text h2 {
+    font-size: clamp(40px, 10vw, 55px);
+  }
+
+  .home-lab-divider {
+    margin: 22px auto;
+  }
+
+  .home-lab-description {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 14px;
+  }
+
+  .home-lab-btn {
+    gap: 15px;
+    padding: 0 17px;
+    font-size: 10px;
+  }
+
+  .home-lab-note {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .home-lab-decoration {
+    min-height: 290px;
+    margin-top: 0;
+  }
+
+  .home-lab-orbit {
+    width: 245px;
+    height: 245px;
+  }
+
+  .home-lab-orbit-two {
+    width: 200px;
+    height: 285px;
+  }
+
+  .home-lab-bottle {
+    transform: scale(0.85);
+    margin-top: 15px;
+  }
+
+  .home-lab-side-text {
+    right: 5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-lab {
+    padding: 35px 20px;
+  }
+
+  .home-lab-text h2 {
+    font-size: 39px;
+  }
+
+  .home-lab-description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .home-lab-decoration {
+    min-height: 260px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .home-lab {
+    margin: 40px 0;
+    padding: 45px 23px;
+    min-height: auto;
+    border-radius: 8px;
+  }
+
+  .home-lab-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 35px;
+  }
+
+  .home-lab-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .home-lab h2 {
+    font-size: 40px;
+  }
+
+  .home-lab p {
+    font-size: 14px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-lab-decoration {
+    width: 175px;
+    height: 175px;
+  }
+
+  .lab-decoration-circle {
+    font-size: 55px;
+  }
+}
+
+/* =========================================================
+   FEATURED SECTION
+========================================================= */
+
+.home-featured {
+  margin: 65px 0;
+  padding: 45px 30px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(140, 63, 100, 0.12);
+  box-shadow: 0 12px 40px rgba(70, 35, 55, 0.07);
+}
+
+.featured-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 38px;
+}
+
+.featured-eyebrow {
+  color: var(--rose-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin: 0 0 12px;
+}
+
+.featured-heading h2 {
+  color: var(--plum);
+  font-family: var(--serif);
+  font-size: clamp(30px, 4vw, 42px);
+  margin: 0 0 12px;
+}
+
+.featured-heading > p:last-child {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin: 0;
+}
+
+.home-featured .grid {
+  gap: 28px;
+}
+
+.home-featured .card {
+  background: #ffffff;
+  border: 1px solid #eee1e6;
+  border-radius: 20px;
+  box-shadow: 0 6px 22px rgba(70, 35, 55, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-featured .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(70, 35, 55, 0.13);
+}
+
+.home-featured .card-img {
+  background: #f8eff3;
+}
+
+.home-featured .card-body {
+  padding: 20px;
+}
+
+.home-featured .card h3 {
+  color: var(--ink);
+  font-size: 21px;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading-text {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  body::before {
+    background-position: center center;
+    background-size: cover;
+  }
+
   .cart {
     grid-template-columns: 1fr;
   }
@@ -954,18 +1500,48 @@ main.container {
   .summary {
     position: static;
   }
-}
 
-/* ===== MOBILE ===== */
-
-@media (max-width: 600px) {
-  .header-inner {
-    justify-content: center;
-    text-align: center;
+  .home-lab {
+    padding: 45px 30px;
   }
 
-  .header-navigation {
+  .home-lab-inner {
+    gap: 30px;
+  }
+
+  .home-lab-decoration {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+  body::before {
+    background-position: center top;
+    background-size: cover;
+  }
+
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .header {
+    padding: 13px 0;
+  }
+
+  .header-inner {
+    flex-direction: column;
     justify-content: center;
+    gap: 14px;
+  }
+
+  .brand-block {
+    text-align: center;
   }
 
   .header h1 {
@@ -973,9 +1549,49 @@ main.container {
     letter-spacing: 4px;
   }
 
+  .tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .header-navigation {
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .nav-list {
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .nav-list a {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .lab-nav-link {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
   .hero {
-    padding: 56px 18px;
-    border-radius: 22px;
+    min-height: 250px;
+    padding: 65px 18px;
+    border-radius: 20px;
+    background-position: center;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+  }
+
+  .hero .eyebrow {
+    letter-spacing: 3px;
+  }
+
+  .section-title {
+    font-size: 25px;
   }
 
   .grid {
@@ -987,9 +1603,14 @@ main.container {
     padding: 20px;
   }
 
+  .cart {
+    grid-template-columns: 1fr;
+  }
+
   .cart-item {
     grid-template-columns: 60px 1fr auto;
     row-gap: 10px;
+    gap: 10px;
   }
 
   .cart-item img {
@@ -999,6 +1620,10 @@ main.container {
 
   .line-total {
     text-align: left;
+  }
+
+  .summary {
+    position: static;
   }
 
   .wa-float {
@@ -1016,9 +1641,81 @@ main.container {
     padding: 9px 16px;
     font-size: 13px;
   }
+
+  /* My Perfume Lab */
+  .home-lab {
+    margin: 35px 0;
+    padding: 35px 22px;
+    border-radius: 20px;
+  }
+
+  .home-lab-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+
+  .home-lab-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .home-lab h2 {
+    font-size: 37px;
+  }
+
+  .home-lab p {
+    font-size: 14px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-lab-decoration {
+    width: 150px;
+    height: 150px;
+  }
+
+  .lab-decoration-circle {
+    font-size: 45px;
+  }
+
+  /* Best perfume */
+  .best-perfume-section {
+    padding: 35px 14px;
+    margin: 25px 0;
+  }
+
+  .best-perfume-card {
+    max-width: 100%;
+  }
+
+  .best-perfume-label {
+    font-size: 11px;
+  }
+
+  /* Featured */
+  .home-featured {
+    margin: 35px 0;
+    padding: 30px 15px;
+    border-radius: 20px;
+  }
+
+  .featured-heading {
+    margin-bottom: 25px;
+  }
+
+  .featured-heading h2 {
+    font-size: 30px;
+  }
+
+  .home-featured .grid {
+    gap: 17px;
+  }
 }
 
-/* ===== VERY SMALL PHONES ===== */
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
 
 @media (max-width: 380px) {
   .container {
@@ -1033,31 +1730,706 @@ main.container {
     padding: 8px 12px;
     font-size: 12px;
   }
+
+  .header h1 {
+    font-size: 20px;
+    letter-spacing: 3px;
+  }
+
+  .size-row {
+    grid-template-columns: 1fr 1fr;
+  }
 }
-/* HOME PAGE WELCOME BACKGROUND */
+
+/* ===== FEATURED PERFUMES MOVING CAROUSEL ===== */
+
+.featured-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 15px 0 30px;
+}
+
+.featured-track {
+  display: flex;
+  width: max-content;
+  animation: featuredMoveRight 90s linear infinite;
+  will-change: transform;
+}
+
+.featured-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: 24px;
+  padding-right: 24px;
+}
+
+.featured-marquee-card {
+  flex: 0 0 280px;
+  width: 280px;
+  min-width: 0;
+}
+
+/* Move from left to right */
+@keyframes featuredMoveRight {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Pause when the customer hovers over a perfume */
+.featured-marquee:hover .featured-track {
+  animation-play-state: paused;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .featured-marquee-card {
+    flex-basis: 230px;
+    width: 230px;
+  }
+
+  .featured-marquee-group {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .featured-track {
+    animation-duration: 70s;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .featured-track {
+    animation: none;
+  }
+}
+
+/* =================================
+   AROMIQ PERFUMES - PREMIUM HERO
+================================= */
+
 .hero {
-  background-image:
-    linear-gradient(
-      rgba(255, 248, 250, 0.45),
-      rgba(255, 248, 250, 0.45)
-    ),
-    url("/images/WhatsApp Image 2026-12-19 at 12.15.57 PM (1)") !important;
-
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-
-  min-height: 300px;
-  padding: 100px 22px;
-  border-radius: 28px;
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  padding: 75px 25px;
+  margin: 25px 0 45px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(200, 155, 123, 0.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(140, 63, 100, 0.10),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #fffaf9 0%, #f8edf1 55%, #fdf7f4 100%);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 12px 35px rgba(80, 40, 60, 0.06);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+}
+
+/* Eyebrow */
+
+.hero-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  color: var(--plum);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.hero-line {
+  width: 32px;
+  height: 1px;
+  background: var(--rose-gold);
+}
+
+/* Main Heading */
+
+.hero h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(38px, 6vw, 66px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.hero h2 span {
+  display: block;
+  margin-top: 8px;
+  color: var(--plum);
+  font-style: italic;
+}
+
+/* Description */
+
+.hero-description {
+  max-width: 570px;
+  margin: 25px auto 30px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Shopping Button */
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 15px 25px;
+  color: #ffffff;
+  background: var(--plum);
+  border: 1px solid var(--plum);
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 7px 18px rgba(140, 63, 100, 0.18);
+  transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+  color: var(--plum);
+  background: transparent;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(140, 63, 100, 0.13);
+}
+
+.hero-arrow {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.hero-btn:hover .hero-arrow {
+  transform: translateX(5px);
+}
+
+/* Bottom Text */
+
+.hero-bottom-text {
+  margin-top: 38px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+/* Decorative Circles */
+
+.hero-decoration {
+  position: absolute;
+  border: 1px solid rgba(200, 155, 123, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-decoration-one {
+  width: 220px;
+  height: 220px;
+  top: -120px;
+  right: -70px;
+}
+
+.hero-decoration-two {
+  width: 300px;
+  height: 300px;
+  bottom: -200px;
+  left: -100px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 420px;
+    padding: 55px 20px;
+    margin: 15px 0 30px;
+    border-radius: 18px;
+  }
+
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    gap: 9px;
+  }
+
+  .hero-line {
+    width: 22px;
+  }
+
+  .hero h2 {
+    font-size: 39px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 20px auto 25px;
+  }
+
+  .hero-btn {
+    padding: 13px 21px;
+    font-size: 12px;
+  }
+
+  .hero-bottom-text {
+    margin-top: 30px;
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+}
+/* =========================================================
+   AROMIQ - HERO BACKGROUND IMAGE (FINAL OVERRIDE)
+   Keep this block at the very end of App.css.
+========================================================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(
+      rgba(30, 20, 25, 0.42),
+      rgba(30, 20, 25, 0.52)
+    ),
+    url("/images/WhatsApp%20Image%202026-12-19%20at%2012.15.57%20PM%20(1).jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: none;
+  color: #ffffff;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h2,
+.hero-description,
+.hero-bottom-text {
+  color: #ffffff;
+}
+
+.hero h2 span {
+  color: #e8c3a7;
+}
+
+.hero-eyebrow {
+  color: #f0d2bd;
+}
+
+.hero-line {
+  background: #e8c3a7;
+}
+
+.hero-btn {
+  background: #8c3f64;
+  color: #ffffff;
+  border-color: #8c3f64;
+}
+
+.hero-btn:hover {
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
 }
 
 @media (max-width: 600px) {
   .hero {
-    min-height: 250px;
-    padding: 65px 18px;
-    background-position: center;
+    background-position: center center;
+  }
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   AROMIQ CREATIONS
+========================================= */
+
+.creations-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 50px 20px 80px;
+  box-sizing: border-box;
+}
+
+.creations-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.creations-eyebrow {
+  display: block;
+  color: var(--plum);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.creations-heading h2 {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-size: 42px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.creations-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   CREATIONS LIST
+========================================= */
+
+.creations-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.creation-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   MAIN PHOTO - FIRST UPLOADED PHOTO
+========================================= */
+
+.creation-main-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 480px;
+  min-height: 480px;
+
+  padding: 12px;
+
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.creation-main-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.creation-no-image {
+  color: var(--plum);
+  font-family: var(--serif);
+  font-size: 28px;
+}
+
+/* =========================================
+   GALLERY BOX
+========================================= */
+
+.creation-gallery-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  padding: 14px;
+
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* HORIZONTAL SWIPING */
+
+.creation-gallery {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+
+  gap: 14px;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 8px 3px 12px;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+
+  scroll-snap-type: x proximity;
+  touch-action: pan-x;
+
+  cursor: grab;
+}
+
+.creation-gallery:active {
+  cursor: grabbing;
+}
+
+/* =========================================
+   NORMAL GALLERY PHOTOS
+========================================= */
+
+.creation-thumbnail {
+  appearance: none;
+
+  display: flex;
+  flex: 0 0 95px;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 95px;
+  height: 95px;
+
+  padding: 5px;
+
+  background: #faf7f8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  scroll-snap-align: center;
+
+  cursor: pointer;
+
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    flex-basis 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.creation-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================
+   SELECTED PHOTO
+   LARGE - FULL IMAGE VISIBLE
+========================================= */
+
+.creation-thumbnail.selected {
+  appearance: none;
+
+  display: flex;
+  flex: 0 0 auto;
+
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  height: auto;
+
+  min-width: 0;
+  max-width: 100%;
+
+  padding: 5px;
+
+  border: 2px solid var(--plum);
+  border-radius: 12px;
+
+  background: var(--blush);
+
+  box-shadow: 0 4px 14px rgba(140, 63, 100, 0.15);
+
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.creation-thumbnail.selected img {
+  display: block;
+
+  width: auto;
+  height: auto;
+
+  /* Keep the complete image inside the gallery */
+  max-width: min(650px, calc(100vw - 90px));
+  max-height: 420px;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* =========================================
+   GALLERY SCROLLBAR
+========================================= */
+
+.creation-gallery::-webkit-scrollbar {
+  height: 6px;
+}
+
+.creation-gallery::-webkit-scrollbar-track {
+  background: #f6e6ec;
+  border-radius: 10px;
+}
+
+.creation-gallery::-webkit-scrollbar-thumb {
+  background: #c89b7b;
+  border-radius: 10px;
+}
+
+/* =========================================
+   CREATION DETAILS
+========================================= */
+
+.creation-info {
+  padding: 0 3px;
+}
+
+.creation-info h3 {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 500;
+  margin: 0 0 9px;
+}
+
+.creation-info p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* MESSAGES */
+
+.creations-message {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+}
+
+.creations-error {
+  color: var(--danger);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .creations-page {
+    padding: 32px 12px 55px;
+  }
+
+  .creations-heading h2 {
+    font-size: 33px;
+  }
+
+  .creation-item {
+    gap: 14px;
+  }
+
+  .creation-main-photo {
+    height: 350px;
+    min-height: 350px;
+    padding: 9px;
+  }
+
+  .creation-gallery-wrapper {
+    padding: 10px;
+  }
+
+  .creation-gallery {
+    gap: 10px;
+  }
+
+  .creation-thumbnail {
+    flex-basis: 75px;
+    width: 75px;
+    height: 75px;
+  }
+
+  .creation-thumbnail.selected {
+    max-width: 100%;
+  }
+
+  .creation-thumbnail.selected img {
+    max-width: calc(100vw - 65px);
+    max-height: 300px;
+  }
+
+  .creation-info h3 {
+    font-size: 22px;
   }
 }

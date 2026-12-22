@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using PerfumeApi.Data;
 using PerfumeApi.Models;
@@ -12,13 +11,16 @@ public class PerfumesController : ControllerBase
     private readonly PerfumeRepository _repo;
     private readonly IConfiguration _config;
 
-    public PerfumesController(PerfumeRepository repo, IConfiguration config)
+    public PerfumesController(
+        PerfumeRepository repo,
+        IConfiguration config)
     {
         _repo = repo;
         _config = config;
     }
 
-    private bool IsAdmin() => AdminAuth.IsAdmin(Request, _config);
+    private bool IsAdmin() =>
+        AdminAuth.IsAdmin(Request, _config);
 
     private static bool HasDuplicateSizes(Perfume perfume) =>
         perfume.Sizes != null &&
@@ -46,13 +48,15 @@ public class PerfumesController : ControllerBase
     public ActionResult<Perfume> GetById(int id)
     {
         var perfume = _repo.GetById(id);
+
         return perfume is null ? NotFound() : Ok(perfume);
     }
 
     [HttpPost]
     public ActionResult<Perfume> Create(Perfume perfume)
     {
-        if (!IsAdmin()) return Unauthorized();
+        if (!IsAdmin())
+            return Unauthorized();
 
         if (HasDuplicateSizes(perfume))
             return DuplicateSizesError();
@@ -69,7 +73,8 @@ public class PerfumesController : ControllerBase
     [HttpPut("{id:int}")]
     public IActionResult Update(int id, Perfume perfume)
     {
-        if (!IsAdmin()) return Unauthorized();
+        if (!IsAdmin())
+            return Unauthorized();
 
         if (HasDuplicateSizes(perfume))
             return DuplicateSizesError();
@@ -82,7 +87,8 @@ public class PerfumesController : ControllerBase
     [HttpDelete("{id:int}")]
     public IActionResult Delete(int id)
     {
-        if (!IsAdmin()) return Unauthorized();
+        if (!IsAdmin())
+            return Unauthorized();
 
         return _repo.Delete(id)
             ? NoContent()

@@ -2,332 +2,483 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aromiq Admin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aromiq Admin</title>
 
-  <style>
-    :root {
-      --ink: #1f1a17;
-      --gold: #b8863b;
-      --gold-dark: #8f6526;
-      --gold-light: #e6c677;
-      --cream: #faf6ef;
-      --line: #eadfcb;
-      --muted: #8a7a68;
-      --danger: #b3261e;
-      --ok: #2e7d32;
-    }
+<style>
+:root {
+  --ink:#1f1a17;
+  --gold:#b8863b;
+  --gold-dark:#8f6526;
+  --gold-light:#e6c677;
+  --cream:#faf6ef;
+  --line:#eadfcb;
+  --muted:#8a7a68;
+  --danger:#b3261e;
+  --ok:#2e7d32;
+}
 
-    * { box-sizing: border-box; }
+* {box-sizing:border-box;}
 
-    body {
-      margin: 0;
-      font-family: "Segoe UI", system-ui, Arial, sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.5;
-    }
+body {
+  margin:0;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.5;
+}
 
-    header {
-      background: var(--ink);
-      color: var(--gold-light);
-      padding: 16px 20px;
-      border-bottom: 2px solid var(--gold);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+header {
+  background:var(--ink);
+  color:var(--gold-light);
+  padding:16px 20px;
+  border-bottom:2px solid var(--gold);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
 
-    header h1 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-family: Georgia, serif;
-    }
+header h1 {
+  margin:0;
+  font-size:22px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-family:Georgia,serif;
+}
 
-    header small {
-      color: #cdbfae;
-      letter-spacing: 0;
-      text-transform: none;
-      font-size: 13px;
-    }
+header small {color:#cdbfae;font-size:13px;}
 
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 24px 20px 60px;
-    }
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:24px 20px 60px;
+}
 
-    h2 {
-      font-family: Georgia, serif;
-      margin: 0 0 16px;
-    }
+h2,h3 {font-family:Georgia,serif;}
+h2 {margin:0 0 16px;}
 
-    .box {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 2px 10px rgba(31,26,23,.06);
-    }
+.box {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:24px;
+  box-shadow:0 2px 10px rgba(31,26,23,.06);
+}
 
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin: 12px 0 4px;
-      color: #3a302a;
-    }
+label {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin:12px 0 4px;
+  color:#3a302a;
+}
 
-    input, textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #fffdf9;
-    }
+input,textarea,select {
+  width:100%;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:15px;
+  font-family:inherit;
+  background:#fffdf9;
+}
 
-    input:focus, textarea:focus, select:focus {
-      outline: 2px solid var(--gold-light);
-      border-color: var(--gold);
-    }
+input:focus,textarea:focus,select:focus {
+  outline:2px solid var(--gold-light);
+  border-color:var(--gold);
+}
 
-    button {
-      font-family: inherit;
-      font-size: 15px;
-      border-radius: 10px;
-      padding: 10px 18px;
-      cursor: pointer;
-      border: 1px solid var(--gold);
-      background: var(--gold);
-      color: #fff;
-    }
+button {
+  font-family:inherit;
+  font-size:15px;
+  border-radius:10px;
+  padding:10px 18px;
+  cursor:pointer;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#fff;
+}
 
-    button:hover { background: var(--gold-dark); }
+button:hover {background:var(--gold-dark);}
+button:disabled {opacity:.5;cursor:not-allowed;}
 
-    button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
+button.secondary {
+  background:transparent;
+  color:var(--gold-dark);
+}
 
-    button.secondary {
-      background: transparent;
-      color: var(--gold-dark);
-    }
+button.secondary:hover {background:rgba(184,134,59,.1);}
 
-    button.secondary:hover {
-      background: rgba(184,134,59,.1);
-    }
+button.danger {
+  background:transparent;
+  color:var(--danger);
+  border-color:var(--danger);
+  padding:6px 12px;
+  font-size:13px;
+}
 
-    button.danger {
-      background: transparent;
-      color: var(--danger);
-      border-color: var(--danger);
-      padding: 6px 12px;
-      font-size: 13px;
-    }
+button.danger:hover {background:var(--danger);color:white;}
 
-    button.danger:hover {
-      background: var(--danger);
-      color: #fff;
-    }
+button.small {padding:6px 12px;font-size:13px;}
 
-    button.small {
-      padding: 6px 12px;
-      font-size: 13px;
-    }
+.hidden {display:none!important;}
 
-    .hidden { display: none; }
+.msg {
+  margin:14px 0 0;
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
 
-    .msg {
-      margin: 14px 0 0;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
+.msg.ok {background:#eaf5ea;color:var(--ok);}
+.msg.err {background:#fdeceb;color:var(--danger);}
 
-    .msg.ok {
-      background: #eaf5ea;
-      color: var(--ok);
-    }
+fieldset {
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:18px 0 0;
+  padding:12px 16px 16px;
+}
 
-    .msg.err {
-      background: #fdeceb;
-      color: var(--danger);
-    }
+legend {
+  font-size:13px;
+  font-weight:700;
+  color:var(--gold-dark);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  padding:0 8px;
+}
 
-    fieldset {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      margin: 18px 0 0;
-      padding: 12px 16px 16px;
-    }
+.size-row {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 40px;
+  gap:8px;
+  margin-bottom:8px;
+  align-items:center;
+}
 
-    legend {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-dark);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 0 8px;
-    }
+.size-head span {
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+}
 
-    .size-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 40px;
-      gap: 8px;
-      margin-bottom: 8px;
-      align-items: center;
-    }
+.upload,.bottle-upload,.product-upload {
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  align-items:flex-start;
+}
 
-    .size-head span {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+.preview {
+  width:120px;
+  aspect-ratio:4/5;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  background:#f1ebe0;
+  flex-shrink:0;
+}
 
-    .upload {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      align-items: flex-start;
-    }
+.preview img {width:100%;height:100%;object-fit:cover;}
 
-    .preview {
-      width: 120px;
-      aspect-ratio: 4/5;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #f1ebe0;
-      flex-shrink: 0;
-    }
+.upload-controls,.bottle-upload-controls,.product-upload-controls {
+  flex:1;
+  min-width:220px;
+}
 
-    .preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+.hint {
+  font-size:12px;
+  color:var(--muted);
+  margin:4px 0 0;
+}
 
-    .upload-controls {
-      flex: 1;
-      min-width: 220px;
-    }
+.actions {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
 
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 4px 0 0;
-    }
+.list {margin-top:36px;}
 
-    .actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
+.admin-search {margin:15px 0 20px;max-width:450px;}
 
-    .list { margin-top: 36px; }
+.item {
+  display:flex;
+  gap:16px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
 
-    .admin-search {
-      margin: 15px 0 20px;
-      max-width: 450px;
-    }
+.item img {
+  width:64px;
+  height:80px;
+  object-fit:cover;
+  border-radius:8px;
+  background:#f1ebe0;
+}
 
-    .admin-search input {
-      width: 100%;
-      padding: 12px 15px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: white;
-    }
+.item .info {flex:1;min-width:200px;}
+.item .brand {
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  color:var(--gold-dark);
+  font-weight:600;
+  margin:0;
+}
+.item .name {font-family:Georgia,serif;font-size:19px;margin:0;}
+.item .sizes {font-size:14px;color:#3a302a;margin:4px 0 0;}
+.item .btns {display:flex;gap:8px;}
 
-    .admin-search input:focus {
-      outline: 2px solid var(--gold-light);
-      border-color: var(--gold);
-    }
+.category {
+  display:inline-block;
+  margin-top:5px;
+  padding:3px 9px;
+  border-radius:20px;
+  background:#f7efe1;
+  color:var(--gold-dark);
+  font-size:11px;
+  font-weight:700;
+}
 
-    .item {
-      display: flex;
-      gap: 16px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+.best-checkbox,.original-checkbox {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:18px;
+  padding:14px 16px;
+  border-radius:10px;
+  cursor:pointer;
+}
 
-    .item img {
-      width: 64px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #f1ebe0;
-    }
+.best-checkbox {border:1px solid var(--gold-light);background:#fffaf0;}
+.original-checkbox {border:1px solid #d9c4a0;background:#faf7f0;}
 
-    .item .info {
-      flex: 1;
-      min-width: 200px;
-    }
+.best-checkbox input,.original-checkbox input {
+  width:18px;
+  height:18px;
+  margin:0;
+  padding:0;
+  accent-color:var(--gold-dark);
+  flex-shrink:0;
+}
 
-    .item .brand {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--gold-dark);
-      font-weight: 600;
-      margin: 0;
-    }
+.best-checkbox span,.original-checkbox span {
+  font-size:14px;
+  font-weight:700;
+  color:var(--gold-dark);
+}
 
-    .item .name {
-      font-family: Georgia, serif;
-      font-size: 19px;
-      margin: 0;
-    }
+.best-badge,.original-badge {
+  display:inline-block;
+  margin-top:7px;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:800;
+}
 
-    .item .sizes {
-      font-size: 14px;
-      color: #3a302a;
-      margin: 4px 0 0;
-    }
+.best-badge {background:#f7efe1;color:var(--gold-dark);}
+.original-badge {background:#e9f1e6;color:#426b3b;margin-left:6px;}
 
-    .item .btns {
-      display: flex;
-      gap: 8px;
-    }
+.best-count {
+  display:inline-block;
+  margin-top:8px;
+  padding:7px 12px;
+  background:#f7efe1;
+  color:var(--gold-dark);
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+}
 
-    .category {
-      display: inline-block;
-      margin-top: 5px;
-      padding: 3px 9px;
-      border-radius: 20px;
-      background: #f7efe1;
-      color: var(--gold-dark);
-      font-size: 11px;
-      font-weight: 700;
-    }
+.bottle-section,.product-section {margin-top:36px;}
 
-    #login {
-      max-width: 420px;
-      margin: 60px auto;
-    }
+.bottle-description,.product-description {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:-8px;
+  margin-bottom:20px;
+}
 
-    @media(max-width: 600px) {
-      main { padding: 16px 12px 40px; }
-      .box { padding: 16px; }
-      .size-row { grid-template-columns: 1fr 1fr 1fr 32px; gap: 5px; }
-      .size-row input { padding: 8px 5px; font-size: 13px; }
-    }
-  </style>
+.bottle-form,.product-form {
+  background:#fffaf0;
+  border:1px solid var(--gold-light);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:25px;
+}
+
+.bottle-preview,.product-preview {
+  width:115px;
+  height:135px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#f1ebe0;
+  overflow:hidden;
+  flex-shrink:0;
+}
+
+.bottle-preview img,.product-preview img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.bottle-grid,.product-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:16px;
+}
+
+.bottle-card,.product-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+}
+
+.bottle-card img,.product-card img {
+  width:100%;
+  height:170px;
+  object-fit:contain;
+  background:#faf6ef;
+  border-radius:8px;
+}
+
+.bottle-card h3,.product-card h3 {
+  font-size:17px;
+  margin:12px 0 5px;
+  overflow-wrap:anywhere;
+}
+
+.product-card p {font-size:13px;color:var(--muted);margin:4px 0 10px;}
+
+.bottle-card-actions,.product-card-actions {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.product-type-label {
+  display:inline-block;
+  margin:5px 0;
+  padding:4px 10px;
+  background:#f7efe1;
+  color:var(--gold-dark);
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+}
+
+#login {max-width:420px;margin:60px auto;}
+
+/* =========================
+   AROMIQ CREATIONS
+========================= */
+
+.creation-admin-section {margin-top:36px;}
+
+.creation-admin-form {
+  background:#fffaf0;
+  border:1px solid var(--gold-light);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:25px;
+}
+
+.creation-photo-preview {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  gap:12px;
+  margin-top:15px;
+}
+
+.creation-preview-item {
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  background:white;
+}
+
+.creation-preview-item img {
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  display:block;
+}
+
+.creation-preview-item button {
+  width:100%;
+  border-radius:0;
+  padding:7px;
+  font-size:12px;
+}
+
+.creation-admin-card-photos {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px;
+  margin-bottom:12px;
+}
+
+.creation-admin-card-photos img {
+  width:100%;
+  height:110px;
+  object-fit:cover;
+  border-radius:7px;
+  background:#faf6ef;
+}
+
+.creation-admin-card-photos .no-creation-photo {
+  grid-column:1/-1;
+  padding:25px;
+  background:#faf6ef;
+  color:var(--muted);
+  border-radius:8px;
+}
+
+.creation-card-description {
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}
+
+.creation-photo-count {
+  display:block;
+  color:var(--gold-dark);
+  font-size:12px;
+  margin:7px 0;
+}
+
+@media(max-width:600px) {
+  main {padding:16px 12px 40px;}
+  .box {padding:16px;}
+  .size-row {grid-template-columns:1fr 1fr 1fr 32px;gap:5px;}
+  .size-row input {padding:8px 5px;font-size:13px;}
+  .bottle-grid,.product-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .bottle-card,.product-card {padding:10px;}
+  .bottle-card img,.product-card img {height:130px;}
+  .creation-photo-preview {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+</style>
 </head>
 
 <body>
@@ -342,161 +493,397 @@
 
 <main>
 
-  <!-- LOGIN -->
-  <div id="login" class="box">
-    <h2>Owner login</h2>
-
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" />
-
-    <div class="actions">
-      <button id="loginBtn">Log in</button>
-    </div>
-
-    <p id="loginError" class="msg err hidden"></p>
+<div id="login" class="box">
+  <h2>Owner login</h2>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password">
+  <div class="actions">
+    <button type="button" id="loginBtn">Log in</button>
   </div>
+  <p id="loginError" class="msg err hidden"></p>
+</div>
 
-  <!-- MANAGER -->
-  <div id="manager" class="hidden">
+<div id="manager" class="hidden">
 
-    <div class="box">
-      <h2 id="formTitle">Add a perfume</h2>
+  <!-- PERFUME MANAGEMENT -->
 
-      <form id="form">
+  <div class="box">
+    <h2 id="formTitle">Add a perfume</h2>
 
-        <label for="name">Name</label>
-        <input id="name" required maxlength="80" />
+    <form id="form">
+      <label for="name">Name</label>
+      <input id="name" required maxlength="80">
 
-        <label for="brand">Brand</label>
-        <input id="brand" required maxlength="80" />
+      <label for="brand">Brand</label>
+      <input id="brand" required maxlength="80">
 
-        <label for="gender">Perfume Category</label>
-        <select id="gender" required>
-          <option value="Men">Men</option>
-          <option value="Women">Women</option>
-          <option value="Unisex">Unisex</option>
-          <option value="Musk">Musk</option>
-        </select>
+      <label for="gender">Perfume Category</label>
+      <select id="gender" required>
+        <option value="Men">Men</option>
+        <option value="Women">Women</option>
+        <option value="Unisex">Unisex</option>
+        <option value="Musk">Musk</option>
+      </select>
 
-        <label for="description">Description</label>
-        <textarea id="description" rows="3" maxlength="300"></textarea>
+      <label for="description">Description</label>
+      <textarea id="description" rows="3" maxlength="300"></textarea>
 
-        <fieldset>
-          <legend>Photo</legend>
-
-          <div class="upload">
-            <div class="preview">
-              <img id="preview" alt="Preview" />
-            </div>
-
-            <div class="upload-controls">
-              <input id="file" type="file" accept="image/*" />
-              <p class="hint">jpg, png, webp or gif, up to 5 MB.</p>
-
-              <label for="imageUrl">or paste an image link</label>
-              <input id="imageUrl" placeholder="https://..." />
-            </div>
+      <fieldset>
+        <legend>Photo</legend>
+        <div class="upload">
+          <div class="preview">
+            <img id="preview" alt="Preview">
           </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Sizes and prices</legend>
-
-          <div class="size-row size-head">
-            <span>Size (ml)</span>
-            <span>Price ($)</span>
-            <span>Stock</span>
-            <span></span>
+          <div class="upload-controls">
+            <input id="file" type="file" accept="image/*">
+            <p class="hint">JPG, PNG, WEBP or GIF, up to 5 MB.</p>
+            <label for="imageUrl">Or paste an image link</label>
+            <input id="imageUrl" type="text" placeholder="Image path or URL">
           </div>
-
-          <div id="sizes"></div>
-
-          <button type="button" id="addSize" class="secondary small">
-            + Add another size
-          </button>
-        </fieldset>
-
-        <div class="actions">
-          <button type="submit" id="saveBtn">Save perfume</button>
-          <button type="button" id="cancelBtn" class="secondary hidden">
-            Cancel edit
-          </button>
         </div>
+      </fieldset>
 
-        <p id="msg" class="msg hidden"></p>
-      </form>
-    </div>
+      <label class="best-checkbox" for="isBestInStore">
+        <input type="checkbox" id="isBestInStore">
+        <span>Choose as Best Seller</span>
+      </label>
 
-    <!-- PERFUME LIST -->
-    <div class="list">
-      <h2>Your perfumes</h2>
+      <p class="best-count" id="bestSellerCount">0 / 3 Best Sellers selected.</p>
+      <p class="hint">You can select a maximum of 3 Best Sellers.</p>
 
-      <div class="admin-search">
-        <input
-          type="search"
-          id="perfumeSearch"
-          placeholder="Search perfumes by name..."
-          autocomplete="off"
-        />
+      <label class="original-checkbox" for="isOriginal">
+        <input type="checkbox" id="isOriginal">
+        <span>Mark as Original Perfume</span>
+      </label>
+
+      <p class="hint">Select this option for authentic original branded perfumes.</p>
+
+      <fieldset>
+        <legend>Sizes and prices</legend>
+        <div class="size-row size-head">
+          <span>Size (ml)</span>
+          <span>Price ($)</span>
+          <span>Stock</span>
+          <span></span>
+        </div>
+        <div id="sizes"></div>
+        <button type="button" id="addSize" class="secondary small">+ Add another size</button>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="saveBtn">Save perfume</button>
+        <button type="button" id="cancelBtn" class="secondary hidden">Cancel edit</button>
       </div>
 
-      <div id="list"></div>
-    </div>
-
+      <p id="msg" class="msg hidden"></p>
+    </form>
   </div>
+
+  <div class="list">
+    <h2>Your perfumes</h2>
+    <div class="admin-search">
+      <input type="search" id="perfumeSearch"
+        placeholder="Search perfumes by name..." autocomplete="off">
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <!-- BOTTLE MANAGEMENT -->
+
+  <div class="box bottle-section">
+    <h2>Manage Perfume Bottles</h2>
+    <p class="bottle-description">Add bottle designs customers can choose in My Perfume Lab.</p>
+
+    <form id="bottleForm" class="bottle-form">
+      <h3 id="bottleFormTitle">Add a new bottle</h3>
+
+      <label for="bottleName">Bottle Name</label>
+      <input id="bottleName" required maxlength="80" placeholder="Example: Classic Glass Bottle">
+
+      <label for="bottleFile">Choose a photo from your computer</label>
+      <div class="bottle-upload">
+        <div class="bottle-preview"><img id="bottlePreview" alt="Bottle preview"></div>
+        <div class="bottle-upload-controls">
+          <input id="bottleFile" type="file" accept="image/*">
+          <p class="hint">JPG, PNG, WEBP or GIF, up to 5 MB.</p>
+          <label for="bottleImageUrl">Or paste an image link (optional)</label>
+          <input id="bottleImageUrl" type="text" placeholder="/uploads/your-image.jpeg">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="saveBottleBtn">Save Bottle</button>
+        <button type="button" id="cancelBottleBtn" class="secondary hidden">Cancel Edit</button>
+      </div>
+      <p id="bottleMsg" class="msg hidden"></p>
+    </form>
+
+    <h3>Your Bottles</h3>
+    <div id="bottleList" class="bottle-grid"><p>Loading bottles...</p></div>
+  </div>
+
+  <!-- DEODORANT MANAGEMENT -->
+
+  <div class="box product-section">
+    <h2>Manage Deodorants</h2>
+    <p class="product-description">Add, edit and manage deodorants available in your store.</p>
+
+    <form id="deodorantForm" class="product-form">
+      <h3 id="deodorantFormTitle">Add a deodorant</h3>
+
+      <label for="deodorantName">Product Name</label>
+      <input id="deodorantName" required maxlength="80" placeholder="Example: Dior Sauvage Deodorant">
+
+      <label for="deodorantBrand">Brand</label>
+      <input id="deodorantBrand" required maxlength="80" placeholder="Example: Dior">
+
+      <label for="deodorantDescription">Description</label>
+      <textarea id="deodorantDescription" rows="3" maxlength="300" placeholder="Product description"></textarea>
+
+      <label>Product Photo</label>
+      <div class="product-upload">
+        <div class="product-preview"><img id="deodorantPreview" alt="Deodorant preview"></div>
+        <div class="product-upload-controls">
+          <input id="deodorantFile" type="file" accept="image/*">
+          <p class="hint">JPG, PNG, WEBP or GIF, up to 5 MB.</p>
+          <label for="deodorantImageUrl">Or paste an image link</label>
+          <input id="deodorantImageUrl" type="text" placeholder="/uploads/deodorant.jpeg">
+        </div>
+      </div>
+
+      <label for="deodorantPrice">Price ($)</label>
+      <input id="deodorantPrice" type="number" min="0.01" step="0.01" required>
+
+      <label for="deodorantStock">Stock</label>
+      <input id="deodorantStock" type="number" min="0" step="1" required>
+
+      <div class="actions">
+        <button type="submit" id="saveDeodorantBtn">Save Deodorant</button>
+        <button type="button" id="cancelDeodorantBtn" class="secondary hidden">Cancel Edit</button>
+      </div>
+      <p id="deodorantMsg" class="msg hidden"></p>
+    </form>
+
+    <h3>Your Deodorants</h3>
+    <div id="deodorantList" class="product-grid"><p>Loading deodorants...</p></div>
+  </div>
+
+  <!-- PERFUME SPRAY MANAGEMENT -->
+
+  <div class="box product-section">
+    <h2>Manage Perfume Sprays</h2>
+    <p class="product-description">Add, edit and manage perfume sprays available in your store.</p>
+
+    <form id="sprayForm" class="product-form">
+      <h3 id="sprayFormTitle">Add a perfume spray</h3>
+
+      <label for="sprayName">Product Name</label>
+      <input id="sprayName" required maxlength="80" placeholder="Example: Victoria's Secret Body Spray">
+
+      <label for="sprayBrand">Brand</label>
+      <input id="sprayBrand" required maxlength="80" placeholder="Example: Victoria's Secret">
+
+      <label for="sprayDescription">Description</label>
+      <textarea id="sprayDescription" rows="3" maxlength="300" placeholder="Product description"></textarea>
+
+      <label>Product Photo</label>
+      <div class="product-upload">
+        <div class="product-preview"><img id="sprayPreview" alt="Perfume spray preview"></div>
+        <div class="product-upload-controls">
+          <input id="sprayFile" type="file" accept="image/*">
+          <p class="hint">JPG, PNG, WEBP or GIF, up to 5 MB.</p>
+          <label for="sprayImageUrl">Or paste an image link</label>
+          <input id="sprayImageUrl" type="text" placeholder="/uploads/perfume-spray.jpeg">
+        </div>
+      </div>
+
+      <label for="sprayPrice">Price ($)</label>
+      <input id="sprayPrice" type="number" min="0.01" step="0.01" required>
+
+      <label for="sprayStock">Stock</label>
+      <input id="sprayStock" type="number" min="0" step="1" required>
+
+      <div class="actions">
+        <button type="submit" id="saveSprayBtn">Save Perfume Spray</button>
+        <button type="button" id="cancelSprayBtn" class="secondary hidden">Cancel Edit</button>
+      </div>
+      <p id="sprayMsg" class="msg hidden"></p>
+    </form>
+
+    <h3>Your Perfume Sprays</h3>
+    <div id="sprayList" class="product-grid"><p>Loading perfume sprays...</p></div>
+  </div>
+
+  <!-- AROMIQ CREATIONS MANAGEMENT -->
+
+  <div class="box creation-admin-section">
+    <h2>Manage Aromiq Creations</h2>
+    <p class="product-description">
+      Add special creations with multiple photos. Every creation can have its own photo gallery.
+    </p>
+
+    <form id="creationForm" class="creation-admin-form">
+      <h3 id="creationFormTitle">Add a new creation</h3>
+
+      <label for="creationName">Creation Name</label>
+      <input id="creationName" required maxlength="100"
+        placeholder="Example: Aromiq Signature Collection">
+
+      <label for="creationDescription">Description</label>
+      <textarea id="creationDescription" rows="4" maxlength="1000"
+        placeholder="Write about this creation..."></textarea>
+
+      <fieldset>
+        <legend>Creation Photos</legend>
+
+        <label for="creationFiles">Choose multiple photos</label>
+        <input
+          id="creationFiles"
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          multiple
+        >
+
+        <p class="hint">
+          Select multiple photos at once. Each photo must be 5 MB or smaller.
+          You can add more photos when editing a creation.
+        </p>
+
+        <p id="creationUploadStatus" class="hint"></p>
+
+        <div id="creationPreview" class="creation-photo-preview"></div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="saveCreationBtn">Save Creation</button>
+        <button type="button" id="cancelCreationBtn" class="secondary hidden">
+          Cancel Edit
+        </button>
+      </div>
+
+      <p id="creationMsg" class="msg hidden"></p>
+    </form>
+
+    <h3>Your Creations</h3>
+    <div id="creationList" class="product-grid">
+      <p>Loading creations...</p>
+    </div>
+  </div>
+
+</div>
 </main>
 
 <script>
-  const KEY_NAME = "aromiqAdminKey";
+const KEY_NAME = "aromiqAdminKey";
+const MAX_BEST_SELLERS = 3;
+const PLACEHOLDER = "/images/placeholder.svg";
 
-  let adminKey = sessionStorage.getItem(KEY_NAME) || "";
-  let perfumes = [];
-  let editingId = null;
-  let imageUrl = "";
-  let sizes = [];
+let adminKey = sessionStorage.getItem(KEY_NAME) || "";
 
-  const $ = (id) => document.getElementById(id);
+let perfumes = [];
+let editingId = null;
+let imageUrl = "";
+let sizes = [];
 
-  function api(path, options = {}) {
-    const headers = Object.assign(
-      {},
-      options.headers,
-      { "X-Admin-Key": adminKey }
-    );
+let bottles = [];
+let editingBottleId = null;
+let bottleImageUrl = "";
 
-    return fetch(path, Object.assign({}, options, { headers }));
-  }
+let deodorants = [];
+let sprays = [];
 
-  function show(el, visible) {
-    el.classList.toggle("hidden", !visible);
-  }
+let editingDeodorantId = null;
+let deodorantImageUrl = "";
 
-  function message(text, isError) {
-    const box = $("msg");
-    box.textContent = text;
-    box.className = "msg " + (isError ? "err" : "ok");
-    show(box, !!text);
-  }
+let editingSprayId = null;
+let sprayImageUrl = "";
 
-  async function errorText(res) {
+// CREATIONS STATE
+let creations = [];
+let editingCreationId = null;
+let creationImageUrls = [];
+let creationUploading = false;
+
+const $ = id => document.getElementById(id);
+
+// =========================
+// API HELPERS
+// =========================
+
+function api(path, options = {}) {
+  const headers = {
+    ...(options.headers || {}),
+    "X-Admin-Key": adminKey
+  };
+
+  return fetch(path, {...options, headers});
+}
+
+function show(el, visible) {
+  el.classList.toggle("hidden", !visible);
+}
+
+function message(text, isError = false) {
+  const box = $("msg");
+  box.textContent = text;
+  box.className = "msg " + (isError ? "err" : "ok");
+  show(box, !!text);
+}
+
+function bottleMessage(text, isError = false) {
+  const box = $("bottleMsg");
+  box.textContent = text;
+  box.className = "msg " + (isError ? "err" : "ok");
+  show(box, !!text);
+}
+
+function productMessage(type, text, isError = false) {
+  const box = $(type + "Msg");
+  box.textContent = text;
+  box.className = "msg " + (isError ? "err" : "ok");
+  show(box, !!text);
+}
+
+function creationMessage(text, isError = false) {
+  const box = $("creationMsg");
+  box.textContent = text;
+  box.className = "msg " + (isError ? "err" : "ok");
+  show(box, !!text);
+}
+
+async function errorText(res) {
+  try {
+    const text = await res.text();
+    if (!text) return "Server error " + res.status;
+
     try {
-      const data = await res.json();
+      const data = JSON.parse(text);
 
       if (data.errors) {
         return Object.values(data.errors).flat().join(" ");
       }
 
-      if (data.title) return data.title;
-    } catch (e) {}
-
+      return data.detail || data.title || data.message || text;
+    } catch {
+      return text;
+    }
+  } catch {
     return "Server error " + res.status;
   }
+}
 
-  // LOGIN / LOGOUT
+function imagePath(url) {
+  return url || PLACEHOLDER;
+}
 
-  async function login() {
-    adminKey = $("password").value;
+// =========================
+// LOGIN
+// =========================
 
+async function login() {
+  adminKey = $("password").value;
+
+  try {
     const res = await api("/api/admin/check");
 
     if (res.ok) {
@@ -507,157 +894,237 @@
       $("loginError").textContent = "Wrong password.";
       show($("loginError"), true);
     }
+  } catch {
+    $("loginError").textContent = "Could not connect to the server.";
+    show($("loginError"), true);
+  }
+}
+
+function logout() {
+  adminKey = "";
+  sessionStorage.removeItem(KEY_NAME);
+  show($("manager"), false);
+  show($("logoutBtn"), false);
+  show($("login"), true);
+}
+
+function openManager() {
+  show($("login"), false);
+  show($("loginError"), false);
+  show($("manager"), true);
+  show($("logoutBtn"), true);
+
+  resetForm();
+  resetBottleForm();
+  resetDeodorantForm();
+  resetSprayForm();
+  resetCreationForm();
+
+  loadPerfumes();
+  loadBottles();
+  loadDeodorants();
+  loadSprays();
+  loadCreations();
+}
+
+// =========================
+// BEST SELLER MANAGEMENT
+// =========================
+
+function getBestSellerCount() {
+  return perfumes.filter(p => p.isBestInStore === true).length;
+}
+
+function updateBestSellerCount() {
+  const count = getBestSellerCount();
+
+  $("bestSellerCount").textContent =
+    count + " / " + MAX_BEST_SELLERS + " Best Sellers selected.";
+
+  $("bestSellerCount").style.background =
+    count >= MAX_BEST_SELLERS ? "#eaf5ea" : "#f7efe1";
+
+  $("bestSellerCount").style.color =
+    count >= MAX_BEST_SELLERS ? "#2e7d32" : "var(--gold-dark)";
+}
+
+function checkBestSellerLimit() {
+  const checkbox = $("isBestInStore");
+
+  if (!checkbox.checked) {
+    updateBestSellerCount();
+    message("");
+    return;
   }
 
-  function logout() {
-    adminKey = "";
-    sessionStorage.removeItem(KEY_NAME);
+  const otherSelected = perfumes.filter(
+    p => p.isBestInStore === true && p.id !== editingId
+  ).length;
 
-    show($("manager"), false);
-    show($("logoutBtn"), false);
-    show($("login"), true);
+  if (otherSelected >= MAX_BEST_SELLERS) {
+    checkbox.checked = false;
+    message(
+      "You can select a maximum of 3 Best Sellers. Unselect another perfume first.",
+      true
+    );
+  } else {
+    message("");
   }
 
-  function openManager() {
-    show($("login"), false);
-    show($("loginError"), false);
-    show($("manager"), true);
-    show($("logoutBtn"), true);
+  updateBestSellerCount();
+}
 
-    resetForm();
-    loadPerfumes();
-  }
+// =========================
+// PERFUME FORM
+// =========================
 
-  // FORM
+function updatePreview() {
+  $("preview").src = imagePath(imageUrl);
+  $("imageUrl").value = imageUrl;
+}
 
-  function updatePreview() {
-    $("preview").src = imageUrl || "/images/placeholder.svg";
-    $("imageUrl").value = imageUrl;
-  }
+function renderSizes() {
+  const box = $("sizes");
+  box.innerHTML = "";
 
-  function renderSizes() {
-    const box = $("sizes");
-    box.innerHTML = "";
+  sizes.forEach((s, i) => {
+    const row = document.createElement("div");
+    row.className = "size-row";
 
-    sizes.forEach((s, i) => {
-      const row = document.createElement("div");
-      row.className = "size-row";
+    [
+      ["sizeMl", "1", "1"],
+      ["price", "0.01", "0.01"],
+      ["stock", "0", "1"]
+    ].forEach(([field, min, step]) => {
+      const input = document.createElement("input");
+      input.type = "number";
+      input.min = min;
+      input.step = step;
+      input.required = true;
+      input.value = s[field];
+      input.setAttribute("aria-label", field);
 
-      [["sizeMl", "1", "1"], ["price", "0.01", "0.01"], ["stock", "0", "1"]]
-        .forEach(([field, min, step]) => {
-
-          const input = document.createElement("input");
-          input.type = "number";
-          input.min = min;
-          input.step = step;
-          input.required = true;
-          input.value = s[field];
-          input.setAttribute("aria-label", field);
-
-          input.addEventListener("input", () => {
-            sizes[i][field] = input.value;
-          });
-
-          row.appendChild(input);
-        });
-
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "danger";
-      remove.textContent = "×";
-      remove.disabled = sizes.length === 1;
-
-      remove.addEventListener("click", () => {
-        sizes.splice(i, 1);
-        renderSizes();
+      input.addEventListener("input", () => {
+        sizes[i][field] = input.value;
       });
 
-      row.appendChild(remove);
-      box.appendChild(row);
+      row.appendChild(input);
     });
-  }
 
-  function resetForm() {
-    editingId = null;
-    imageUrl = "";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "danger";
+    remove.textContent = "×";
+    remove.disabled = sizes.length === 1;
 
-    sizes = [{ sizeMl: "", price: "", stock: "" }];
+    remove.addEventListener("click", () => {
+      sizes.splice(i, 1);
+      renderSizes();
+    });
 
-    $("form").reset();
-    $("gender").value = "Unisex";
+    row.appendChild(remove);
+    box.appendChild(row);
+  });
+}
 
-    $("formTitle").textContent = "Add a perfume";
-    $("saveBtn").textContent = "Save perfume";
+function resetForm() {
+  editingId = null;
+  imageUrl = "";
+  sizes = [{sizeMl:"",price:"",stock:""}];
 
-    show($("cancelBtn"), false);
+  $("form").reset();
+  $("gender").value = "Unisex";
+  $("isBestInStore").checked = false;
+  $("isOriginal").checked = false;
 
-    updatePreview();
-    renderSizes();
-  }
+  $("formTitle").textContent = "Add a perfume";
+  $("saveBtn").textContent = "Save perfume";
 
-  function startEdit(p) {
-    editingId = p.id;
+  show($("cancelBtn"), false);
+  updatePreview();
+  renderSizes();
+  updateBestSellerCount();
+}
 
-    $("name").value = p.name;
-    $("brand").value = p.brand;
-    $("gender").value = p.gender || "Unisex";
-    $("description").value = p.description || "";
+function startEdit(p) {
+  editingId = p.id;
 
-    imageUrl = p.imageUrl || "";
+  $("name").value = p.name;
+  $("brand").value = p.brand;
+  $("gender").value = p.gender || "Unisex";
+  $("description").value = p.description || "";
 
-    sizes = (p.sizes || []).map((s) => ({
-      sizeMl: s.sizeMl,
-      price: s.price,
-      stock: s.stock
-    }));
+  $("isBestInStore").checked = !!p.isBestInStore;
+  $("isOriginal").checked = !!p.isOriginal;
 
-    if (sizes.length === 0) {
-      sizes = [{ sizeMl: "", price: "", stock: "" }];
+  imageUrl = p.imageUrl || "";
+
+  sizes = (p.sizes || []).map(s => ({
+    sizeMl:s.sizeMl,
+    price:s.price,
+    stock:s.stock
+  }));
+
+  if (!sizes.length) sizes = [{sizeMl:"",price:"",stock:""}];
+
+  $("formTitle").textContent = "Edit: " + p.name;
+  $("saveBtn").textContent = "Save changes";
+
+  show($("cancelBtn"), true);
+  message("");
+  updatePreview();
+  renderSizes();
+  updateBestSellerCount();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function save(e) {
+  e.preventDefault();
+  message("");
+
+  const selectingBest = $("isBestInStore").checked;
+
+  if (selectingBest) {
+    const otherSelected = perfumes.filter(
+      p => p.isBestInStore === true && p.id !== editingId
+    ).length;
+
+    if (otherSelected >= MAX_BEST_SELLERS) {
+      message("Maximum 3 Best Sellers allowed. Please unselect another perfume first.", true);
+      return;
     }
-
-    $("formTitle").textContent = "Edit: " + p.name;
-    $("saveBtn").textContent = "Save changes";
-
-    show($("cancelBtn"), true);
-
-    message("", false);
-    updatePreview();
-    renderSizes();
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  async function save(e) {
-    e.preventDefault();
-    message("", false);
+  const body = {
+    name:$("name").value.trim(),
+    brand:$("brand").value.trim(),
+    gender:$("gender").value,
+    description:$("description").value.trim(),
+    imageUrl:imageUrl,
+    isBestInStore:selectingBest,
+    isOriginal:$("isOriginal").checked,
+    sizes:sizes.map(s => ({
+      sizeMl:Number(s.sizeMl),
+      price:Number(s.price),
+      stock:Number(s.stock)
+    }))
+  };
 
-    const body = {
-      name: $("name").value.trim(),
-      brand: $("brand").value.trim(),
-      gender: $("gender").value,
-      description: $("description").value.trim(),
-      imageUrl: imageUrl,
-
-      sizes: sizes.map((s) => ({
-        sizeMl: Number(s.sizeMl),
-        price: Number(s.price),
-        stock: Number(s.stock)
-      }))
-    };
+  try {
+    $("saveBtn").disabled = true;
 
     const res = await api(
-      editingId
-        ? "/api/perfumes/" + editingId
-        : "/api/perfumes",
+      editingId ? "/api/perfumes/" + editingId : "/api/perfumes",
       {
-        method: editingId ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
+        method:editingId ? "PUT" : "POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(body)
       }
     );
 
     if (res.status === 401) {
-      logout();
+      message("Admin authorization failed. Please log in again.", true);
       return;
     }
 
@@ -667,197 +1134,1157 @@
     }
 
     const wasEditing = editingId !== null;
-
     resetForm();
+    await loadPerfumes();
+    message(wasEditing ? "Perfume updated." : "Perfume added.");
 
-    message(
-      wasEditing ? "Perfume updated." : "Perfume added.",
-      false
-    );
+  } catch (error) {
+    message("Connection error: " + error.message, true);
+  } finally {
+    $("saveBtn").disabled = false;
+  }
+}
 
-    loadPerfumes();
+async function uploadPhoto(file) {
+  message("");
+  if (!file) return;
+
+  if (file.size > 5 * 1024 * 1024) {
+    message("Image must be smaller than 5 MB.", true);
+    $("file").value = "";
+    return;
   }
 
-  async function uploadPhoto(file) {
-    message("", false);
+  const data = new FormData();
+  data.append("file", file);
 
-    const data = new FormData();
-    data.append("file", file);
-
-    const res = await api("/api/upload", {
-      method: "POST",
-      body: data
-    });
-
-    if (res.status === 401) {
-      logout();
-      return;
-    }
+  try {
+    const res = await api("/api/upload", {method:"POST",body:data});
 
     if (!res.ok) {
-      message("Upload failed: use jpg/png/webp/gif under 5 MB.", true);
+      message("Upload failed: " + await errorText(res), true);
       return;
     }
 
-    imageUrl = (await res.json()).url;
+    const result = await res.json();
+    imageUrl = result.url;
     updatePreview();
+    message("Photo uploaded successfully.");
+
+  } catch (error) {
+    message("Upload error: " + error.message, true);
   }
+}
 
-  // PERFUME LIST
+// =========================
+// PERFUME LIST
+// =========================
 
-  async function loadPerfumes() {
+async function loadPerfumes() {
+  try {
     const res = await fetch("/api/perfumes");
 
-    perfumes = res.ok ? await res.json() : [];
-
-    renderList();
-  }
-
-  function renderList() {
-    const box = $("list");
-    box.innerHTML = "";
-
-    const search = $("perfumeSearch").value.trim().toLowerCase();
-
-    const filteredPerfumes = perfumes.filter((p) =>
-      (p.name || "").toLowerCase().includes(search)
-    );
-
-    if (filteredPerfumes.length === 0) {
-      const p = document.createElement("p");
-
-      p.textContent = search
-        ? "No perfumes found matching your search."
-        : "No perfumes yet. Add your first one above.";
-
-      box.appendChild(p);
+    if (!res.ok) {
+      perfumes = [];
+      $("list").textContent = "Could not load perfumes.";
+      updateBestSellerCount();
       return;
     }
 
-    filteredPerfumes.forEach((p) => {
-      const item = document.createElement("div");
-      item.className = "item";
+    perfumes = await res.json();
+    if (!Array.isArray(perfumes)) perfumes = [];
 
-      const img = document.createElement("img");
-      img.src = p.imageUrl || "/images/placeholder.svg";
-      img.alt = p.name;
+    updateBestSellerCount();
+    renderList();
 
-      item.appendChild(img);
+  } catch {
+    $("list").textContent = "Could not load perfumes.";
+  }
+}
 
-      const info = document.createElement("div");
-      info.className = "info";
+function renderList() {
+  const box = $("list");
+  box.innerHTML = "";
 
-      const brand = document.createElement("p");
-      brand.className = "brand";
-      brand.textContent = p.brand;
+  const search = $("perfumeSearch").value.trim().toLowerCase();
 
-      const category = document.createElement("span");
-      category.className = "category";
-      category.textContent = p.gender || "Unisex";
+  const filtered = perfumes.filter(p =>
+    (p.name || "").toLowerCase().includes(search)
+  );
 
-      const name = document.createElement("p");
-      name.className = "name";
-      name.textContent = p.name;
-
-      const sz = document.createElement("p");
-      sz.className = "sizes";
-
-      sz.textContent = (p.sizes || [])
-        .map((s) =>
-          s.sizeMl + " ml: $" + s.price + " (stock " + s.stock + ")"
-        )
-        .join("   |   ");
-
-      info.append(brand, category, name, sz);
-      item.appendChild(info);
-
-      const btns = document.createElement("div");
-      btns.className = "btns";
-
-      const edit = document.createElement("button");
-      edit.className = "secondary small";
-      edit.textContent = "Edit";
-      edit.addEventListener("click", () => startEdit(p));
-
-      const del = document.createElement("button");
-      del.className = "danger";
-      del.textContent = "Delete";
-      del.addEventListener("click", () => removePerfume(p));
-
-      btns.append(edit, del);
-      item.appendChild(btns);
-
-      box.appendChild(item);
-    });
+  if (!filtered.length) {
+    const p = document.createElement("p");
+    p.textContent = search
+      ? "No perfumes found matching your search."
+      : "No perfumes yet. Add your first one above.";
+    box.appendChild(p);
+    return;
   }
 
-  async function removePerfume(p) {
-    if (!confirm('Delete "' + p.name + '"?')) return;
+  filtered.forEach(p => {
+    const item = document.createElement("div");
+    item.className = "item";
 
-    const res = await api("/api/perfumes/" + p.id, {
-      method: "DELETE"
+    const img = document.createElement("img");
+    img.src = imagePath(p.imageUrl);
+    img.alt = p.name;
+
+    const info = document.createElement("div");
+    info.className = "info";
+
+    const brand = document.createElement("p");
+    brand.className = "brand";
+    brand.textContent = p.brand;
+
+    const category = document.createElement("span");
+    category.className = "category";
+    category.textContent = p.gender || "Unisex";
+
+    const name = document.createElement("p");
+    name.className = "name";
+    name.textContent = p.name;
+
+    info.append(brand, category, name);
+
+    if (p.isBestInStore) {
+      const badge = document.createElement("span");
+      badge.className = "best-badge";
+      badge.textContent = "★ BEST SELLER";
+      info.appendChild(badge);
+    }
+
+    if (p.isOriginal) {
+      const badge = document.createElement("span");
+      badge.className = "original-badge";
+      badge.textContent = "ORIGINAL";
+      info.appendChild(badge);
+    }
+
+    const sz = document.createElement("p");
+    sz.className = "sizes";
+    sz.textContent = (p.sizes || []).map(s =>
+      s.sizeMl + " ml: $" + s.price + " (stock " + s.stock + ")"
+    ).join(" | ");
+
+    info.appendChild(sz);
+
+    const btns = document.createElement("div");
+    btns.className = "btns";
+
+    const edit = document.createElement("button");
+    edit.className = "secondary small";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => startEdit(p));
+
+    const del = document.createElement("button");
+    del.className = "danger";
+    del.textContent = "Delete";
+    del.addEventListener("click", () => removePerfume(p));
+
+    btns.append(edit, del);
+    item.append(img, info, btns);
+    box.appendChild(item);
+  });
+}
+
+async function removePerfume(p) {
+  if (!confirm('Delete "' + p.name + '"?')) return;
+
+  try {
+    const res = await api("/api/perfumes/" + p.id, {method:"DELETE"});
+
+    if (!res.ok) {
+      message("Could not delete perfume: " + await errorText(res), true);
+      return;
+    }
+
+    if (editingId === p.id) resetForm();
+    await loadPerfumes();
+
+  } catch (error) {
+    message("Connection error: " + error.message, true);
+  }
+}
+
+// =========================
+// BOTTLE MANAGEMENT
+// =========================
+
+function updateBottlePreview() {
+  $("bottlePreview").src = imagePath(bottleImageUrl);
+  $("bottleImageUrl").value = bottleImageUrl;
+}
+
+function resetBottleForm() {
+  editingBottleId = null;
+  bottleImageUrl = "";
+
+  $("bottleForm").reset();
+  $("bottleFormTitle").textContent = "Add a new bottle";
+  $("saveBottleBtn").textContent = "Save Bottle";
+
+  show($("cancelBottleBtn"), false);
+  updateBottlePreview();
+  bottleMessage("");
+}
+
+async function loadBottles() {
+  const box = $("bottleList");
+  box.textContent = "Loading bottles...";
+
+  try {
+    const res = await fetch("/api/bottles");
+
+    if (!res.ok) {
+      box.textContent = "Could not load bottles. Server error: " + res.status;
+      return;
+    }
+
+    bottles = await res.json();
+    renderBottles();
+
+  } catch {
+    box.textContent = "Could not connect to the server.";
+  }
+}
+
+function renderBottles() {
+  const box = $("bottleList");
+  box.innerHTML = "";
+
+  if (!bottles.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No bottles yet. Add your first bottle above.";
+    box.appendChild(empty);
+    return;
+  }
+
+  bottles.forEach(bottle => {
+    const card = document.createElement("div");
+    card.className = "bottle-card";
+
+    const img = document.createElement("img");
+    img.src = imagePath(bottle.imageUrl);
+    img.alt = bottle.name;
+
+    const name = document.createElement("h3");
+    name.textContent = bottle.name;
+
+    const actions = document.createElement("div");
+    actions.className = "bottle-card-actions";
+
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "secondary small";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => startEditBottle(bottle));
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "danger";
+    del.textContent = "Delete";
+    del.addEventListener("click", () => removeBottle(bottle));
+
+    actions.append(edit, del);
+    card.append(img, name, actions);
+    box.appendChild(card);
+  });
+}
+
+function startEditBottle(bottle) {
+  editingBottleId = bottle.id;
+  $("bottleName").value = bottle.name || "";
+  bottleImageUrl = bottle.imageUrl || "";
+
+  $("bottleFormTitle").textContent = "Edit: " + bottle.name;
+  $("saveBottleBtn").textContent = "Save Changes";
+
+  show($("cancelBottleBtn"), true);
+  updateBottlePreview();
+  bottleMessage("");
+
+  $("bottleForm").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+async function uploadBottlePhoto(file) {
+  bottleMessage("");
+  if (!file) return;
+
+  if (file.size > 5 * 1024 * 1024) {
+    bottleMessage("Image must be smaller than 5 MB.", true);
+    $("bottleFile").value = "";
+    return;
+  }
+
+  const data = new FormData();
+  data.append("file", file);
+
+  try {
+    bottleMessage("Uploading photo...");
+    $("saveBottleBtn").disabled = true;
+
+    const res = await api("/api/upload", {method:"POST",body:data});
+
+    if (!res.ok) {
+      bottleMessage("Photo upload failed: " + await errorText(res), true);
+      return;
+    }
+
+    const result = await res.json();
+
+    if (!result.url) {
+      bottleMessage("The server did not return an image URL.", true);
+      return;
+    }
+
+    bottleImageUrl = result.url;
+    updateBottlePreview();
+    bottleMessage("Bottle photo uploaded successfully.");
+
+  } catch (error) {
+    bottleMessage("Upload error: " + error.message, true);
+  } finally {
+    $("saveBottleBtn").disabled = false;
+  }
+}
+
+async function saveBottle(e) {
+  e.preventDefault();
+  bottleMessage("");
+
+  const name = $("bottleName").value.trim();
+
+  if (!name) {
+    bottleMessage("Please enter a bottle name.", true);
+    return;
+  }
+
+  if (!bottleImageUrl) {
+    bottleMessage("Please upload a bottle photo first.", true);
+    return;
+  }
+
+  const body = {name:name,imageUrl:bottleImageUrl,extraPrice:0};
+  const wasEditing = editingBottleId !== null;
+
+  const url = wasEditing
+    ? "/api/bottles/" + editingBottleId
+    : "/api/bottles";
+
+  try {
+    $("saveBottleBtn").disabled = true;
+    $("saveBottleBtn").textContent = "Saving...";
+
+    const res = await api(url, {
+      method:wasEditing ? "PUT" : "POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(body)
+    });
+
+    if (!res.ok) {
+      bottleMessage("Saving failed (" + res.status + "): " + await errorText(res), true);
+      return;
+    }
+
+    resetBottleForm();
+    await loadBottles();
+    bottleMessage(wasEditing ? "Bottle updated successfully!" : "Bottle added successfully!");
+
+  } catch (error) {
+    bottleMessage("Connection error: " + error.message, true);
+  } finally {
+    $("saveBottleBtn").disabled = false;
+    $("saveBottleBtn").textContent =
+      editingBottleId !== null ? "Save Changes" : "Save Bottle";
+  }
+}
+
+async function removeBottle(bottle) {
+  if (!confirm('Delete "' + bottle.name + '"?')) return;
+
+  try {
+    const res = await api("/api/bottles/" + bottle.id, {method:"DELETE"});
+
+    if (!res.ok) {
+      bottleMessage("Could not delete bottle: " + await errorText(res), true);
+      return;
+    }
+
+    if (editingBottleId === bottle.id) resetBottleForm();
+
+    await loadBottles();
+    bottleMessage("Bottle deleted successfully.");
+
+  } catch (error) {
+    bottleMessage("Connection error: " + error.message, true);
+  }
+}
+
+// =========================
+// STORE PRODUCT HELPERS
+// =========================
+
+function updateProductPreview(type) {
+  const prefix = type === "Deodorant" ? "deodorant" : "spray";
+  const url = type === "Deodorant" ? deodorantImageUrl : sprayImageUrl;
+
+  $(prefix + "Preview").src = imagePath(url);
+  $(prefix + "ImageUrl").value = url;
+}
+
+function resetStoreProductForm(type) {
+  const prefix = type === "Deodorant" ? "deodorant" : "spray";
+
+  if (type === "Deodorant") {
+    editingDeodorantId = null;
+    deodorantImageUrl = "";
+    $("deodorantFormTitle").textContent = "Add a deodorant";
+    $("saveDeodorantBtn").textContent = "Save Deodorant";
+  } else {
+    editingSprayId = null;
+    sprayImageUrl = "";
+    $("sprayFormTitle").textContent = "Add a perfume spray";
+    $("saveSprayBtn").textContent = "Save Perfume Spray";
+  }
+
+  $(prefix + "Form").reset();
+
+  show($(type === "Deodorant" ? "cancelDeodorantBtn" : "cancelSprayBtn"), false);
+
+  updateProductPreview(type);
+  productMessage(prefix, "");
+}
+
+function resetDeodorantForm() {resetStoreProductForm("Deodorant");}
+function resetSprayForm() {resetStoreProductForm("PerfumeSpray");}
+
+function startEditStoreProduct(product, type) {
+  const prefix = type === "Deodorant" ? "deodorant" : "spray";
+
+  if (type === "Deodorant") {
+    editingDeodorantId = product.id;
+    deodorantImageUrl = product.imageUrl || "";
+    $("deodorantFormTitle").textContent = "Edit: " + product.name;
+    $("saveDeodorantBtn").textContent = "Save Changes";
+    show($("cancelDeodorantBtn"), true);
+  } else {
+    editingSprayId = product.id;
+    sprayImageUrl = product.imageUrl || "";
+    $("sprayFormTitle").textContent = "Edit: " + product.name;
+    $("saveSprayBtn").textContent = "Save Changes";
+    show($("cancelSprayBtn"), true);
+  }
+
+  $(prefix + "Name").value = product.name || "";
+  $(prefix + "Brand").value = product.brand || "";
+  $(prefix + "Description").value = product.description || "";
+  $(prefix + "Price").value = product.price ?? "";
+  $(prefix + "Stock").value = product.stock ?? "";
+
+  updateProductPreview(type);
+  productMessage(prefix, "");
+  $(prefix + "Form").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+async function uploadStoreProductPhoto(file, type) {
+  const prefix = type === "Deodorant" ? "deodorant" : "spray";
+  productMessage(prefix, "");
+
+  if (!file) return;
+
+  if (file.size > 5 * 1024 * 1024) {
+    productMessage(prefix, "Image must be smaller than 5 MB.", true);
+    $(prefix + "File").value = "";
+    return;
+  }
+
+  const data = new FormData();
+  data.append("file", file);
+
+  const saveButton = $(type === "Deodorant" ? "saveDeodorantBtn" : "saveSprayBtn");
+
+  try {
+    productMessage(prefix, "Uploading photo...");
+    saveButton.disabled = true;
+
+    const res = await api("/api/upload", {method:"POST",body:data});
+
+    if (!res.ok) {
+      productMessage(prefix, "Photo upload failed: " + await errorText(res), true);
+      return;
+    }
+
+    const result = await res.json();
+
+    if (!result.url) {
+      productMessage(prefix, "The server did not return an image URL.", true);
+      return;
+    }
+
+    if (type === "Deodorant") deodorantImageUrl = result.url;
+    else sprayImageUrl = result.url;
+
+    updateProductPreview(type);
+    productMessage(prefix, "Photo uploaded successfully.");
+
+  } catch (error) {
+    productMessage(prefix, "Upload error: " + error.message, true);
+  } finally {
+    saveButton.disabled = false;
+  }
+}
+
+async function saveStoreProduct(e, type) {
+  e.preventDefault();
+
+  const prefix = type === "Deodorant" ? "deodorant" : "spray";
+  const isDeodorant = type === "Deodorant";
+
+  const editingId = isDeodorant ? editingDeodorantId : editingSprayId;
+  const currentImage = isDeodorant ? deodorantImageUrl : sprayImageUrl;
+
+  productMessage(prefix, "");
+
+  const name = $(prefix + "Name").value.trim();
+  const brand = $(prefix + "Brand").value.trim();
+  const price = Number($(prefix + "Price").value);
+  const stock = Number($(prefix + "Stock").value);
+
+  if (!name || !brand) {
+    productMessage(prefix, "Please enter the product name and brand.", true);
+    return;
+  }
+
+  if (!Number.isFinite(price) || price <= 0) {
+    productMessage(prefix, "Please enter a valid price greater than zero.", true);
+    return;
+  }
+
+  if (!Number.isInteger(stock) || stock < 0) {
+    productMessage(prefix, "Stock must be zero or a positive whole number.", true);
+    return;
+  }
+
+  const body = {
+    name,
+    brand,
+    description:$(prefix + "Description").value.trim(),
+    imageUrl:currentImage,
+    type,
+    price,
+    stock
+  };
+
+  const saveButton = $(isDeodorant ? "saveDeodorantBtn" : "saveSprayBtn");
+  const wasEditing = editingId !== null;
+
+  const url = wasEditing
+    ? "/api/storeproducts/" + editingId
+    : "/api/storeproducts";
+
+  try {
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    const res = await api(url, {
+      method:wasEditing ? "PUT" : "POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(body)
     });
 
     if (res.status === 401) {
-      logout();
+      productMessage(prefix, "Admin authorization failed. Please log in again.", true);
       return;
     }
 
     if (!res.ok) {
-      message("Could not delete.", true);
+      productMessage(prefix, "Could not save product: " + await errorText(res), true);
       return;
     }
 
-    if (editingId === p.id) {
-      resetForm();
+    if (isDeodorant) {
+      resetDeodorantForm();
+      await loadDeodorants();
+    } else {
+      resetSprayForm();
+      await loadSprays();
     }
 
-    loadPerfumes();
+    productMessage(prefix, wasEditing ? "Product updated successfully!" : "Product added successfully!");
+
+  } catch (error) {
+    productMessage(prefix, "Connection error: " + error.message, true);
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = isDeodorant
+      ? (editingDeodorantId !== null ? "Save Changes" : "Save Deodorant")
+      : (editingSprayId !== null ? "Save Changes" : "Save Perfume Spray");
+  }
+}
+
+function renderStoreProducts(products, type, containerId) {
+  const box = $(containerId);
+  box.innerHTML = "";
+
+  if (!products.length) {
+    const empty = document.createElement("p");
+    empty.textContent = type === "Deodorant"
+      ? "No deodorants yet. Add your first deodorant above."
+      : "No perfume sprays yet. Add your first spray above.";
+    box.appendChild(empty);
+    return;
   }
 
-  // EVENTS
+  products.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product-card";
 
-  $("loginBtn").addEventListener("click", login);
+    const img = document.createElement("img");
+    img.src = imagePath(product.imageUrl);
+    img.alt = product.name;
 
-  $("password").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") login();
+    const typeLabel = document.createElement("span");
+    typeLabel.className = "product-type-label";
+    typeLabel.textContent = type === "Deodorant" ? "DEODORANT" : "PERFUME SPRAY";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const brand = document.createElement("p");
+    brand.textContent = product.brand;
+
+    const price = document.createElement("p");
+    price.textContent = "Price: $" + Number(product.price).toFixed(2);
+
+    const stock = document.createElement("p");
+    stock.textContent = "Stock: " + product.stock;
+
+    const actions = document.createElement("div");
+    actions.className = "product-card-actions";
+
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "secondary small";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => startEditStoreProduct(product, type));
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "danger";
+    del.textContent = "Delete";
+    del.addEventListener("click", () => removeStoreProduct(product, type));
+
+    actions.append(edit, del);
+    card.append(img, typeLabel, name, brand, price, stock, actions);
+    box.appendChild(card);
   });
+}
 
-  $("logoutBtn").addEventListener("click", logout);
+async function loadDeodorants() {
+  const box = $("deodorantList");
+  box.textContent = "Loading deodorants...";
 
-  $("form").addEventListener("submit", save);
+  try {
+    const res = await fetch("/api/storeproducts?type=Deodorant");
 
-  $("addSize").addEventListener("click", () => {
-    sizes.push({ sizeMl: "", price: "", stock: "" });
-    renderSizes();
-  });
-
-  $("cancelBtn").addEventListener("click", () => {
-    resetForm();
-    message("", false);
-  });
-
-  $("file").addEventListener("change", (e) => {
-    if (e.target.files[0]) {
-      uploadPhoto(e.target.files[0]);
+    if (!res.ok) {
+      box.textContent = "Could not load deodorants. Server error: " + res.status;
+      return;
     }
-  });
 
-  $("imageUrl").addEventListener("input", (e) => {
-    imageUrl = e.target.value;
-    $("preview").src = imageUrl || "/images/placeholder.svg";
-  });
+    deodorants = await res.json();
+    if (!Array.isArray(deodorants)) deodorants = [];
 
-  $("perfumeSearch").addEventListener("input", renderList);
+    renderStoreProducts(deodorants, "Deodorant", "deodorantList");
+  } catch {
+    box.textContent = "Could not connect to the server.";
+  }
+}
 
-  // RESTORE LOGIN
+async function loadSprays() {
+  const box = $("sprayList");
+  box.textContent = "Loading perfume sprays...";
 
-  if (adminKey) {
-    api("/api/admin/check").then((res) => {
-      if (res.ok) openManager();
-      else logout();
+  try {
+    const res = await fetch("/api/storeproducts?type=PerfumeSpray");
+
+    if (!res.ok) {
+      box.textContent = "Could not load perfume sprays. Server error: " + res.status;
+      return;
+    }
+
+    sprays = await res.json();
+    if (!Array.isArray(sprays)) sprays = [];
+
+    renderStoreProducts(sprays, "PerfumeSpray", "sprayList");
+  } catch {
+    box.textContent = "Could not connect to the server.";
+  }
+}
+
+async function removeStoreProduct(product, type) {
+  if (!confirm('Delete "' + product.name + '"?')) return;
+
+  const prefix = type === "Deodorant" ? "deodorant" : "spray";
+
+  try {
+    const res = await api("/api/storeproducts/" + product.id, {method:"DELETE"});
+
+    if (!res.ok) {
+      productMessage(prefix, "Could not delete product: " + await errorText(res), true);
+      return;
+    }
+
+    if (type === "Deodorant") {
+      if (editingDeodorantId === product.id) resetDeodorantForm();
+      await loadDeodorants();
+    } else {
+      if (editingSprayId === product.id) resetSprayForm();
+      await loadSprays();
+    }
+
+    productMessage(prefix, "Product deleted successfully.");
+  } catch (error) {
+    productMessage(prefix, "Connection error: " + error.message, true);
+  }
+}
+
+// =========================
+// AROMIQ CREATIONS
+// =========================
+
+function renderCreationPreview() {
+  const box = $("creationPreview");
+  box.innerHTML = "";
+
+  if (!creationImageUrls.length) {
+    const empty = document.createElement("p");
+    empty.className = "hint";
+    empty.textContent = "No photos added yet.";
+    box.appendChild(empty);
+    return;
+  }
+
+  creationImageUrls.forEach((url, index) => {
+    const item = document.createElement("div");
+    item.className = "creation-preview-item";
+
+    const img = document.createElement("img");
+    img.src = imagePath(url);
+    img.alt = "Creation photo " + (index + 1);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "danger";
+    remove.textContent = "Remove photo";
+
+    remove.addEventListener("click", () => {
+      creationImageUrls.splice(index, 1);
+      renderCreationPreview();
     });
+
+    item.append(img, remove);
+    box.appendChild(item);
+  });
+}
+
+function resetCreationForm() {
+  editingCreationId = null;
+  creationImageUrls = [];
+  creationUploading = false;
+
+  $("creationForm").reset();
+
+  $("creationFormTitle").textContent = "Add a new creation";
+  $("saveCreationBtn").textContent = "Save Creation";
+  $("saveCreationBtn").disabled = false;
+  $("creationUploadStatus").textContent = "";
+
+  show($("cancelCreationBtn"), false);
+  creationMessage("");
+  renderCreationPreview();
+}
+
+async function loadCreations() {
+  const box = $("creationList");
+  box.textContent = "Loading creations...";
+
+  try {
+    const res = await fetch("/api/creations");
+
+    if (!res.ok) {
+      box.textContent = "Could not load creations. Server error: " + res.status;
+      return;
+    }
+
+    creations = await res.json();
+
+    if (!Array.isArray(creations)) creations = [];
+
+    renderCreations();
+  } catch {
+    box.textContent = "Could not connect to the server.";
   }
+}
+
+function renderCreations() {
+  const box = $("creationList");
+  box.innerHTML = "";
+
+  if (!creations.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No creations yet. Add your first creation above.";
+    box.appendChild(empty);
+    return;
+  }
+
+  creations.forEach(creation => {
+    const photos = Array.isArray(creation.imageUrls)
+      ? creation.imageUrls
+      : [];
+
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    const photoArea = document.createElement("div");
+    photoArea.className = "creation-admin-card-photos";
+
+    if (photos.length) {
+      photos.forEach(url => {
+        const img = document.createElement("img");
+        img.src = imagePath(url);
+        img.alt = creation.name;
+        photoArea.appendChild(img);
+      });
+    } else {
+      const noPhoto = document.createElement("div");
+      noPhoto.className = "no-creation-photo";
+      noPhoto.textContent = "No photos";
+      photoArea.appendChild(noPhoto);
+    }
+
+    const name = document.createElement("h3");
+    name.textContent = creation.name;
+
+    const description = document.createElement("p");
+    description.className = "creation-card-description";
+    description.textContent = creation.description || "";
+
+    const count = document.createElement("span");
+    count.className = "creation-photo-count";
+    count.textContent = photos.length + " photo(s)";
+
+    const actions = document.createElement("div");
+    actions.className = "product-card-actions";
+
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "secondary small";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => startEditCreation(creation));
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "danger";
+    del.textContent = "Delete";
+    del.addEventListener("click", () => removeCreation(creation));
+
+    actions.append(edit, del);
+    card.append(photoArea, name, description, count, actions);
+    box.appendChild(card);
+  });
+}
+
+function startEditCreation(creation) {
+  editingCreationId = creation.id;
+
+  $("creationName").value = creation.name || "";
+  $("creationDescription").value = creation.description || "";
+
+  creationImageUrls = Array.isArray(creation.imageUrls)
+    ? [...creation.imageUrls]
+    : [];
+
+  $("creationFormTitle").textContent = "Edit: " + creation.name;
+  $("saveCreationBtn").textContent = "Update Creation";
+
+  $("creationUploadStatus").textContent = "";
+  show($("cancelCreationBtn"), true);
+
+  creationMessage("");
+  renderCreationPreview();
+
+  $("creationForm").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+async function uploadCreationPhotos(files) {
+  if (!files.length || creationUploading) return;
+
+  creationUploading = true;
+  $("creationFiles").disabled = true;
+
+  const saveButton = $("saveCreationBtn");
+  saveButton.disabled = true;
+
+  try {
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+
+      if (!file.type.startsWith("image/")) {
+        throw new Error(file.name + " is not an image.");
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        throw new Error(file.name + " exceeds the 5 MB limit.");
+      }
+
+      $("creationUploadStatus").textContent =
+        "Uploading photo " + (i + 1) + " of " + files.length + "...";
+
+      const data = new FormData();
+      data.append("file", file);
+
+      const res = await api("/api/upload", {
+        method:"POST",
+        body:data
+      });
+
+      if (!res.ok) {
+        throw new Error("Upload failed: " + await errorText(res));
+      }
+
+      const result = await res.json();
+
+      if (!result.url) {
+        throw new Error("The server did not return an image URL.");
+      }
+
+      creationImageUrls.push(result.url);
+      renderCreationPreview();
+    }
+
+    $("creationUploadStatus").textContent =
+      "All selected photos uploaded successfully.";
+
+    creationMessage("Photos uploaded. Save the creation to store them.");
+
+  } catch (error) {
+    $("creationUploadStatus").textContent = error.message;
+    creationMessage(error.message, true);
+
+  } finally {
+    creationUploading = false;
+    $("creationFiles").disabled = false;
+    $("creationFiles").value = "";
+    saveButton.disabled = false;
+  }
+}
+
+async function saveCreation(e) {
+  e.preventDefault();
+
+  if (creationUploading) {
+    creationMessage("Please wait until the photo uploads finish.", true);
+    return;
+  }
+
+  const name = $("creationName").value.trim();
+  const description = $("creationDescription").value.trim();
+
+  if (!name) {
+    creationMessage("Please enter a creation name.", true);
+    return;
+  }
+
+  const wasEditing = editingCreationId !== null;
+
+  const body = {
+    name,
+    description,
+    imageUrls:creationImageUrls
+  };
+
+  const url = wasEditing
+    ? "/api/creations/" + editingCreationId
+    : "/api/creations";
+
+  try {
+    $("saveCreationBtn").disabled = true;
+    $("saveCreationBtn").textContent = "Saving...";
+
+    const res = await api(url, {
+      method:wasEditing ? "PUT" : "POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(body)
+    });
+
+    if (res.status === 401) {
+      creationMessage("Admin authorization failed. Please log in again.", true);
+      return;
+    }
+
+    if (!res.ok) {
+      creationMessage("Could not save creation: " + await errorText(res), true);
+      return;
+    }
+
+    resetCreationForm();
+    await loadCreations();
+
+    creationMessage(
+      wasEditing
+        ? "Creation updated successfully!"
+        : "Creation added successfully!"
+    );
+
+  } catch (error) {
+    creationMessage("Connection error: " + error.message, true);
+  } finally {
+    $("saveCreationBtn").disabled = false;
+    $("saveCreationBtn").textContent =
+      editingCreationId !== null ? "Update Creation" : "Save Creation";
+  }
+}
+
+async function removeCreation(creation) {
+  if (!confirm('Delete "' + creation.name + '"?')) return;
+
+  try {
+    const res = await api("/api/creations/" + creation.id, {
+      method:"DELETE"
+    });
+
+    if (!res.ok) {
+      creationMessage("Could not delete creation: " + await errorText(res), true);
+      return;
+    }
+
+    if (editingCreationId === creation.id) {
+      resetCreationForm();
+    }
+
+    await loadCreations();
+    creationMessage("Creation deleted successfully.");
+
+  } catch (error) {
+    creationMessage("Connection error: " + error.message, true);
+  }
+}
+
+// =========================
+// EVENTS
+// =========================
+
+$("loginBtn").addEventListener("click", login);
+
+$("password").addEventListener("keydown", e => {
+  if (e.key === "Enter") login();
+});
+
+$("logoutBtn").addEventListener("click", logout);
+
+$("form").addEventListener("submit", save);
+
+$("addSize").addEventListener("click", () => {
+  sizes.push({sizeMl:"",price:"",stock:""});
+  renderSizes();
+});
+
+$("cancelBtn").addEventListener("click", () => {
+  resetForm();
+  message("");
+});
+
+$("file").addEventListener("change", e => {
+  if (e.target.files[0]) uploadPhoto(e.target.files[0]);
+});
+
+$("imageUrl").addEventListener("input", e => {
+  imageUrl = e.target.value.trim();
+  $("preview").src = imagePath(imageUrl);
+});
+
+$("perfumeSearch").addEventListener("input", renderList);
+
+$("isBestInStore").addEventListener("change", checkBestSellerLimit);
+
+// Bottle events
+
+$("bottleForm").addEventListener("submit", saveBottle);
+
+$("bottleFile").addEventListener("change", e => {
+  if (e.target.files[0]) uploadBottlePhoto(e.target.files[0]);
+});
+
+$("bottleImageUrl").addEventListener("input", e => {
+  bottleImageUrl = e.target.value.trim();
+  $("bottlePreview").src = imagePath(bottleImageUrl);
+});
+
+$("cancelBottleBtn").addEventListener("click", resetBottleForm);
+
+// Deodorant events
+
+$("deodorantForm").addEventListener("submit", e =>
+  saveStoreProduct(e, "Deodorant")
+);
+
+$("deodorantFile").addEventListener("change", e => {
+  if (e.target.files[0]) uploadStoreProductPhoto(e.target.files[0], "Deodorant");
+});
+
+$("deodorantImageUrl").addEventListener("input", e => {
+  deodorantImageUrl = e.target.value.trim();
+  $("deodorantPreview").src = imagePath(deodorantImageUrl);
+});
+
+$("cancelDeodorantBtn").addEventListener("click", resetDeodorantForm);
+
+// Perfume spray events
+
+$("sprayForm").addEventListener("submit", e =>
+  saveStoreProduct(e, "PerfumeSpray")
+);
+
+$("sprayFile").addEventListener("change", e => {
+  if (e.target.files[0]) uploadStoreProductPhoto(e.target.files[0], "PerfumeSpray");
+});
+
+$("sprayImageUrl").addEventListener("input", e => {
+  sprayImageUrl = e.target.value.trim();
+  $("sprayPreview").src = imagePath(sprayImageUrl);
+});
+
+$("cancelSprayBtn").addEventListener("click", resetSprayForm);
+
+// Aromiq Creations events
+
+$("creationForm").addEventListener("submit", saveCreation);
+
+$("creationFiles").addEventListener("change", e => {
+  uploadCreationPhotos(Array.from(e.target.files || []));
+});
+
+$("cancelCreationBtn").addEventListener("click", resetCreationForm);
+
+// =========================
+// RESTORE LOGIN
+// =========================
+
+if (adminKey) {
+  api("/api/admin/check")
+    .then(res => {
+      if (res.ok) {
+        openManager();
+      } else {
+        logout();
+      }
+    })
+    .catch(() => logout());
+}
 </script>
 
 </body>

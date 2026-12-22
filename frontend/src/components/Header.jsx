@@ -1,16 +1,16 @@
-
-
 import Navbar from "./Navbar";
 import { Link } from "react-router-dom";
-
-console.log("AROMIQ UPDATED HEADER IS LOADED");
 
 const Header = ({ title, tagline, cartCount }) => {
   const menu = [
     { label: "Home", to: "/" },
     { label: "Perfumes", to: "/perfumes" },
+    { label: "Aromiq Creations", to: "/aromiq-creations" },
     { label: "About", to: "/about" },
-    { label: cartCount > 0 ? `Cart (${cartCount})` : "Cart", to: "/cart" },
+    {
+      label: cartCount > 0 ? `Cart (${cartCount})` : "Cart",
+      to: "/cart",
+    },
   ];
 
   return (
@@ -23,6 +23,7 @@ const Header = ({ title, tagline, cartCount }) => {
 
         <div className="header-navigation">
           <Navbar items={menu} />
+
           <Link className="lab-nav-link" to="/my-perfume-lab">
             ✨ My Perfume Lab
           </Link>

@@ -1,6 +1,8 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./MyPerfumeLab.css";
+
+const API_BASE = "http://localhost:5000";
 
 const personalities = [
   { name: "Sweet", description: "Delicious, soft and addictive", emoji: "🍦" },
@@ -11,7 +13,6 @@ const personalities = [
   { name: "Fruity", description: "Juicy, vibrant and playful", emoji: "🍓" },
   { name: "Musk", description: "Smooth, sensual and intimate", emoji: "✨" },
 ];
-
 
 const noteLibrary = {
   Top: [
@@ -83,7 +84,6 @@ const noteLibrary = {
   ],
 };
 
-
 const requirements = {
   Top: 1,
   Middle: 3,
@@ -140,11 +140,25 @@ function createPerfumeImage(name, personality, gender) {
       <text x="250" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="15" letter-spacing="4" fill="#85536a">AROMIQ</text>
       <text x="250" y="350" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#29232a">${safeName}</text>
       <text x="250" y="375" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#8b7880">${safePersonality.toUpperCase()}</text>
-      <text x="250" y="550" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="3" fill="#765d65">${safeGender.toUpperCase()} · 50 ML</text>
+      <text x="250" y="550" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="3" fill="#765d65">${safeGender.toUpperCase()} · AROMIQ</text>
     </svg>
   `;
 
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function getBottleImageUrl(imageUrl) {
+  if (!imageUrl) return "";
+
+  if (
+    imageUrl.startsWith("http://") ||
+    imageUrl.startsWith("https://") ||
+    imageUrl.startsWith("data:")
+  ) {
+    return imageUrl;
+  }
+
+  return `${API_BASE}${imageUrl.startsWith("/") ? "" : "/"}${imageUrl}`;
 }
 
 export default function MyPerfumeLab({ onAddToCart }) {
@@ -163,6 +177,49 @@ export default function MyPerfumeLab({ onAddToCart }) {
   const [revealed, setRevealed] = useState(false);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
+
+  // Bottle selection
+  const [bottles, setBottles] = useState([]);
+  const [selectedBottleId, setSelectedBottleId] = useState("");
+  const [bottlesLoading, setBottlesLoading] = useState(true);
+  const [bottleError, setBottleError] = useState("");
+
+  useEffect(() => {
+    async function loadBottles() {
+      try {
+        setBottlesLoading(true);
+        setBottleError("");
+
+        const response = await fetch(`${API_BASE}/api/bottles`);
+
+        if (!response.ok) {
+          throw new Error("Could not load bottles.");
+        }
+
+        const data = await response.json();
+        const availableBottles = Array.isArray(data) ? data : [];
+
+        setBottles(availableBottles);
+
+        if (availableBottles.length > 0) {
+          setSelectedBottleId(String(availableBottles[0].id));
+        }
+      } catch (err) {
+        console.error("Bottle loading error:", err);
+        setBottleError(
+          "Unable to load bottles. Please make sure your backend is running."
+        );
+      } finally {
+        setBottlesLoading(false);
+      }
+    }
+
+    loadBottles();
+  }, []);
+
+  const selectedBottle = bottles.find(
+    (bottle) => String(bottle.id) === String(selectedBottleId)
+  );
 
   const selectedCount =
     selectedNotes.Top.length +
@@ -184,7 +241,6 @@ export default function MyPerfumeLab({ onAddToCart }) {
         note.personality.includes(personality)
       );
 
-      // Keep enough options available for every required category.
       if (filtered[category].length < requirements[category]) {
         filtered[category] = noteLibrary[category];
       }
@@ -253,10 +309,14 @@ export default function MyPerfumeLab({ onAddToCart }) {
       return;
     }
 
+    if (!selectedBottle) {
+      setError("Please choose a bottle before adding your perfume to the cart.");
+      return;
+    }
+
     const price = size === 50 ? 20 : 35;
     const imageUrl = createPerfumeImage(perfumeName, personality, gender);
 
-    // Full custom perfume information is saved in the cart.
     const customPerfume = {
       id: `custom-${Date.now()}`,
       name: perfumeName.trim(),
@@ -267,12 +327,15 @@ export default function MyPerfumeLab({ onAddToCart }) {
       personality,
       intensity,
 
-      // Keep the selected notes separated by their fragrance role.
       selectedNotes: {
         Top: [...selectedNotes.Top],
         Middle: [...selectedNotes.Middle],
         Base: [...selectedNotes.Base],
       },
+
+      bottleId: selectedBottle.id,
+      bottleName: selectedBottle.name,
+      bottleImageUrl: selectedBottle.imageUrl,
 
       description: `${gender} | ${personality} | ${intensity}`,
     };
@@ -345,21 +408,9 @@ export default function MyPerfumeLab({ onAddToCart }) {
 
           <div className="lab-choice-grid gender-grid">
             {[
-              {
-                value: "For Her",
-                tagline: "Elegant",
-                symbol: "♀",
-              },
-              {
-                value: "For Him",
-                tagline: "Powerful",
-                symbol: "♂",
-              },
-              {
-                value: "Unisex",
-                tagline: "Beyond Limits",
-                symbol: "∞",
-              },
+              { value: "For Her", tagline: "Elegant", symbol: "♀" },
+              { value: "For Him", tagline: "Powerful", symbol: "♂" },
+              { value: "Unisex", tagline: "Beyond Limits", symbol: "∞" },
             ].map((item) => (
               <button
                 type="button"
@@ -427,21 +478,9 @@ export default function MyPerfumeLab({ onAddToCart }) {
 
           <div className="lab-note-summary">
             {[
-              {
-                category: "Top",
-                count: "1 note",
-                description: "First impression",
-              },
-              {
-                category: "Middle",
-                count: "3 notes",
-                description: "The heart",
-              },
-              {
-                category: "Base",
-                count: "2 notes",
-                description: "Lasting impression",
-              },
+              { category: "Top", count: "1 note", description: "First impression" },
+              { category: "Middle", count: "3 notes", description: "The heart" },
+              { category: "Base", count: "2 notes", description: "Lasting impression" },
             ].map((item) => (
               <div className="lab-note-summary-item" key={item.category}>
                 <strong>{item.category}</strong>
@@ -482,13 +521,9 @@ export default function MyPerfumeLab({ onAddToCart }) {
 
                   <div className="lab-note-grid">
                     {visibleNotes[category].map((note) => {
-                      const selected = selectedNotes[category].includes(
-                        note.name
-                      );
-
+                      const selected = selectedNotes[category].includes(note.name);
                       const full =
-                        selectedNotes[category].length >=
-                        requirements[category];
+                        selectedNotes[category].length >= requirements[category];
 
                       return (
                         <button
@@ -498,9 +533,7 @@ export default function MyPerfumeLab({ onAddToCart }) {
                             selected ? "selected" : ""
                           }`}
                           disabled={!selected && full}
-                          onClick={() =>
-                            toggleNote(category, note.name)
-                          }
+                          onClick={() => toggleNote(category, note.name)}
                         >
                           <span>{selected ? "✓" : "+"}</span>
                           {note.name}
@@ -520,9 +553,7 @@ export default function MyPerfumeLab({ onAddToCart }) {
             <span>04</span>
             <div>
               <h2>Choose your intensity</h2>
-              <p>
-                How do you want your fragrance to express itself?
-              </p>
+              <p>How do you want your fragrance to express itself?</p>
             </div>
           </div>
 
@@ -605,14 +636,22 @@ export default function MyPerfumeLab({ onAddToCart }) {
 
             <div className="lab-reveal-content">
               <div className="lab-bottle-preview">
-                <img
-                  src={createPerfumeImage(
-                    perfumeName,
-                    personality,
-                    gender
-                  )}
-                  alt={`${perfumeName} custom perfume bottle`}
-                />
+                {selectedBottle ? (
+                  <>
+                    <img
+                      src={getBottleImageUrl(selectedBottle.imageUrl)}
+                      alt={selectedBottle.name}
+                    />
+                    <div className="lab-preview-bottle-name">
+                      {selectedBottle.name}
+                    </div>
+                  </>
+                ) : (
+                  <img
+                    src={createPerfumeImage(perfumeName, personality, gender)}
+                    alt={`${perfumeName} custom perfume`}
+                  />
+                )}
               </div>
 
               <div className="lab-reveal-details">
@@ -620,9 +659,7 @@ export default function MyPerfumeLab({ onAddToCart }) {
                   YOUR FRAGRANCE PROFILE
                 </span>
 
-                <h3>
-                  {gender} · {personality}
-                </h3>
+                <h3>{gender} · {personality}</h3>
 
                 <p className="lab-intensity-result">
                   Intensity: <strong>{intensity}</strong>
@@ -642,8 +679,75 @@ export default function MyPerfumeLab({ onAddToCart }) {
               </div>
             </div>
 
+            {/* STEP 6: BOTTLE */}
+            <div className="lab-bottle-selection">
+              <div className="lab-bottle-selection-heading">
+                <span>06</span>
+                <div>
+                  <h3>Choose your bottle</h3>
+                  <p>
+                    Select the bottle that will hold your signature fragrance.
+                  </p>
+                </div>
+              </div>
+
+              {bottlesLoading ? (
+                <p className="lab-bottle-message">
+                  Loading available bottles...
+                </p>
+              ) : bottleError ? (
+                <p className="lab-bottle-error">{bottleError}</p>
+              ) : bottles.length === 0 ? (
+                <p className="lab-bottle-message">
+                  No bottles are available yet. Please add bottles from the admin page.
+                </p>
+              ) : (
+                <div className="lab-bottle-grid">
+                  {bottles.map((bottle) => (
+                    <button
+                      type="button"
+                      key={bottle.id}
+                      className={`lab-bottle-card ${
+                        String(selectedBottleId) === String(bottle.id)
+                          ? "selected"
+                          : ""
+                      }`}
+                      onClick={() => {
+                        setSelectedBottleId(String(bottle.id));
+                        setAdded(false);
+                        setError("");
+                      }}
+                    >
+                      <div className="lab-bottle-card-image">
+                        <img
+                          src={getBottleImageUrl(bottle.imageUrl)}
+                          alt={bottle.name}
+                          loading="lazy"
+                        />
+                      </div>
+
+                      <strong>{bottle.name}</strong>
+
+                      <span>
+                        {String(selectedBottleId) === String(bottle.id)
+                          ? "✓ SELECTED"
+                          : "SELECT BOTTLE"}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {selectedBottle && (
+                <p className="lab-selected-bottle">
+                  Selected bottle: <strong>{selectedBottle.name}</strong>
+                </p>
+              )}
+            </div>
+
+            {/* SIZE */}
             <div className="lab-size-section">
-              <h3>Choose your bottle size</h3>
+              <h3>Choose your perfume size</h3>
 
               <div className="lab-size-grid">
                 {[
@@ -671,14 +775,14 @@ export default function MyPerfumeLab({ onAddToCart }) {
                 type="button"
                 className="lab-cart-button"
                 onClick={handleAddToCart}
+                disabled={!selectedBottle || bottlesLoading}
               >
-                ADD YOUR PERFUME TO CART — $
-                {size === 50 ? 20 : 35}
+                ADD YOUR PERFUME TO CART — ${size === 50 ? 20 : 35}
               </button>
 
               {added && (
                 <p className="lab-success">
-                  ✓ Your custom perfume has been added to your cart!
+                  ✓ Your custom perfume and selected bottle have been added to your cart!
                 </p>
               )}
             </div>

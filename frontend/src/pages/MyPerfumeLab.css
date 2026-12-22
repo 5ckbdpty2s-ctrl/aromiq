@@ -1078,3 +1078,187 @@
     font-size: 10px;
   }
 }
+
+/* =========================================================
+   BOTTLE SELECTION
+========================================================= */
+
+.lab-bottle-selection {
+  padding: 30px 0;
+  border-top: 1px solid var(--lab-border);
+}
+
+.lab-bottle-selection-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.lab-bottle-selection-heading > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--lab-plum);
+  background: var(--lab-blush);
+  border: 1px solid var(--lab-blush-dark);
+  border-radius: 50%;
+  font-family: Georgia, serif;
+}
+
+.lab-bottle-selection-heading h3 {
+  margin: 0 0 6px;
+  color: var(--lab-ink);
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.lab-bottle-selection-heading p {
+  margin: 0;
+  color: var(--lab-muted);
+  font-size: 12px;
+}
+
+.lab-bottle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.lab-bottle-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  color: var(--lab-ink);
+  background: white;
+  border: 1px solid var(--lab-border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.lab-bottle-card:hover {
+  border-color: var(--lab-plum-light);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(75, 39, 56, 0.08);
+}
+
+.lab-bottle-card.selected {
+  background: #fbf3f6;
+  border: 2px solid var(--lab-plum);
+  box-shadow: 0 0 0 3px rgba(135, 70, 100, 0.08);
+}
+
+.lab-bottle-card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  background: #fcf8f5;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.lab-bottle-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lab-bottle-card strong {
+  margin-bottom: 10px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.lab-bottle-card > span {
+  color: var(--lab-plum);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.lab-bottle-message {
+  padding: 20px;
+  color: var(--lab-muted);
+  background: #fcfafb;
+  border: 1px solid var(--lab-border);
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.lab-bottle-error {
+  padding: 15px;
+  color: #a33c4e;
+  background: #fff0f1;
+  border: 1px solid #f0cbd1;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.lab-selected-bottle {
+  margin-top: 18px;
+  color: var(--lab-muted);
+  font-size: 13px;
+}
+
+.lab-selected-bottle strong {
+  color: var(--lab-plum);
+}
+
+.lab-preview-bottle-name {
+  padding: 13px;
+  color: var(--lab-plum);
+  background: white;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  text-align: center;
+}
+
+.lab-cart-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 850px) {
+  .lab-bottle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .lab-bottle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lab-bottle-card {
+    padding: 8px;
+  }
+
+  .lab-bottle-card-image {
+    height: 145px;
+  }
+
+  .lab-bottle-card strong {
+    font-size: 14px;
+  }
+
+  .lab-bottle-selection-heading h3 {
+    font-size: 20px;
+  }
+}

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -10,6 +9,7 @@ import Perfumes from "./pages/Perfumes";
 import Cart from "./pages/Cart";
 import About from "./pages/About";
 import MyPerfumeLab from "./pages/MyPerfumeLab";
+import AromiqCreations from "./pages/AromiqCreations";
 
 import { STORE, chatLink } from "./config";
 
@@ -34,8 +34,24 @@ function App() {
     }
   }, [cart]);
 
-  function addToCart(perfume, size) {
-    const key = `${perfume.id}-${size.sizeMl}`;
+  function addToCart(product, size = null) {
+    const isStoreProduct = !size;
+
+    const productType = isStoreProduct
+      ? product.type || "StoreProduct"
+      : "Perfume";
+
+    const key = isStoreProduct
+      ? `${productType}-${product.id}`
+      : `Perfume-${product.id}-${size.sizeMl}`;
+
+    const price = isStoreProduct
+      ? Number(product.price)
+      : Number(size.price);
+
+    const stock = isStoreProduct
+      ? Number(product.stock)
+      : Number(size.stock);
 
     setCart((currentCart) => {
       const existing = currentCart.find(
@@ -57,22 +73,21 @@ function App() {
         ...currentCart,
         {
           key,
-          id: perfume.id,
-          name: perfume.name,
-          brand: perfume.brand,
-          imageUrl: perfume.imageUrl,
-          description: perfume.description || "",
-          sizeMl: size.sizeMl,
-          price: size.price,
-          stock: size.stock,
+          id: product.id,
+          name: product.name,
+          brand: product.brand,
+          imageUrl: product.imageUrl,
+          description: product.description || "",
+          productType,
+          sizeMl: isStoreProduct ? null : size.sizeMl,
+          price,
+          stock,
           qty: 1,
-
-          // Custom perfume details for WhatsApp
-          isCustom: perfume.isCustom || false,
-          gender: perfume.gender || "",
-          personality: perfume.personality || "",
-          intensity: perfume.intensity || "",
-          selectedNotes: perfume.selectedNotes || null,
+          isCustom: product.isCustom || false,
+          gender: product.gender || "",
+          personality: product.personality || "",
+          intensity: product.intensity || "",
+          selectedNotes: product.selectedNotes || null,
         },
       ];
     });
@@ -141,16 +156,16 @@ function App() {
             }
           />
 
-          <Route
-            path="/about"
-            element={<About />}
-          />
+          <Route path="/about" element={<About />} />
 
           <Route
             path="/my-perfume-lab"
-            element={
-              <MyPerfumeLab onAddToCart={addToCart} />
-            }
+            element={<MyPerfumeLab onAddToCart={addToCart} />}
+          />
+
+          <Route
+            path="/aromiq-creations"
+            element={<AromiqCreations />}
           />
         </Routes>
       </main>
