@@ -1,0 +1,20 @@
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Backend
+backend/PerfumeApi/bin/
+backend/PerfumeApi/obj/
+backend/PerfumeApi/aromiq.litedb
+backend/PerfumeApi/aromiq.litedb-*
+
+# Uploaded/private files
+backend/PerfumeApi/wwwroot/uploads/
+
+# Secrets
+**/appsettings.Development.json
+*.user
+*.suo
