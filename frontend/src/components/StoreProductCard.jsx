@@ -1,3 +1,4 @@
+
 import { imageSrc } from "../api";
 import { money } from "../config";
 
@@ -5,49 +6,69 @@ const StoreProductCard = ({ product, onAddToCart }) => {
   const outOfStock = Number(product.stock) <= 0;
 
   return (
-    <article className="store-product-card">
-      <div className="store-product-image">
+    <article className="luxury-store-card">
+      <div className="luxury-store-image">
         {product.imageUrl ? (
           <img
             src={imageSrc(product.imageUrl)}
-            alt={product.name}
+            alt={product.name || "Aromiq product"}
+            loading="lazy"
           />
         ) : (
-          <div className="store-product-no-image">
-            AROMIQ
+          <div className="luxury-store-no-image">
+            <span>AROMIQ</span>
+            <small>PERFUMES</small>
           </div>
         )}
 
+        <span className="luxury-store-category">
+          {product.type || "COLLECTION"}
+        </span>
+
         {outOfStock && (
-          <span className="store-product-stock">
+          <div className="luxury-store-out-of-stock">
             Out of stock
-          </span>
+          </div>
         )}
       </div>
 
-      <div className="store-product-info">
-        <p className="store-product-brand">
-          {product.brand}
-        </p>
+      <div className="luxury-store-content">
+        {product.brand && (
+          <p className="luxury-store-brand">
+            {product.brand}
+          </p>
+        )}
 
-        <h3>{product.name}</h3>
+        <h3 className="luxury-store-name">
+          {product.name}
+        </h3>
 
         {product.description && (
-          <p className="store-product-description">
+          <p className="luxury-store-description">
             {product.description}
           </p>
         )}
 
-        <div className="store-product-bottom">
-          <strong>{money(Number(product.price) || 0)}</strong>
+        <div className="luxury-store-divider" />
+
+        <div className="luxury-store-bottom">
+          <div className="luxury-store-price">
+            <span>PRICE</span>
+            <strong>
+              {money(Number(product.price) || 0)}
+            </strong>
+          </div>
 
           <button
             type="button"
-            className="store-product-add"
+            className="luxury-store-add"
             disabled={outOfStock}
             onClick={() => onAddToCart(product)}
           >
-            {outOfStock ? "Unavailable" : "Add to cart"}
+            <span>
+              {outOfStock ? "Unavailable" : "Add to cart"}
+            </span>
+            {!outOfStock && <span className="luxury-store-arrow">↗</span>}
           </button>
         </div>
       </div>

@@ -1,144 +1,208 @@
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PerfumeCard from "../components/PerfumeCard";
 import { getPerfumes } from "../api";
 import { STORE } from "../config";
 
-
 const Home = ({ onAddToCart }) => {
   const [featured, setFeatured] = useState([]);
   const [bestPerfumes, setBestPerfumes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
+    let mounted = true;
+
     getPerfumes()
       .then((data) => {
+        if (!mounted) return;
+
         const perfumes = Array.isArray(data) ? data : [];
+        const best = perfumes.filter((p) => p.isBestInStore === true);
+        const selectedBest = best.slice(0, 3);
 
-        const best = perfumes.filter(
-          (p) => p.isBestInStore === true
+        const bestIds = new Set(selectedBest.map((p) => p.id));
+
+        setBestPerfumes(selectedBest);
+        setFeatured(
+          perfumes.filter((p) => !bestIds.has(p.id))
         );
-
-        setBestPerfumes(best.slice(0, 3));
-
-        const bestIds = new Set(
-          best.slice(0, 3).map((p) => p.id)
-        );
-
-        // Keep ALL other perfumes for the moving Featured section.
-        const otherPerfumes = perfumes.filter(
-          (p) => !bestIds.has(p.id)
-        );
-
-        setFeatured(otherPerfumes);
       })
-      .catch((error) => {
-        console.error("Could not load perfumes:", error);
-        setBestPerfumes([]);
-        setFeatured([]);
+      .catch((err) => {
+        console.error("Could not load perfumes:", err);
+
+        if (mounted) {
+          setError(true);
+          setBestPerfumes([]);
+          setFeatured([]);
+        }
       })
       .finally(() => {
-        setLoading(false);
+        if (mounted) setLoading(false);
       });
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   return (
-    <>
-  <section className="hero">
-  <div className="hero-content">
-    <span className="hero-eyebrow">
-      
-    </span>
+    <main className="luxury-home">
 
-    <h2>
-      Discover Your
-      <span> Signature Scent</span>
-    </h2>
+      {/* HERO */}
+      <section className="luxury-hero">
+        <div className="luxury-hero-overlay" />
 
-    
+        <div className="luxury-hero-content">
+          <span className="luxury-eyebrow">
+            {STORE.name} <span>·</span> THE ART OF FRAGRANCE
+          </span>
 
-    <Link to="/perfumes" className="hero-btn">
-      <span>Shop the Collection</span>
-      <span className="hero-arrow">→</span>
-    </Link>
+          <div className="luxury-gold-line" />
 
-    <div className="hero-bottom-text">
-      ELEGANCE IN EVERY DROP
-    </div>
-  </div>
+          <h1>
+            A fragrance
+            <br />
+            <em>that defines you.</em>
+          </h1>
 
-  <div className="hero-decoration hero-decoration-one"></div>
-  <div className="hero-decoration hero-decoration-two"></div>
-</section>
+          <p>
+            Discover exceptional scents that leave
+            a lasting impression. Find the fragrance
+            that becomes part of your identity.
+          </p>
 
-      <section className="home-lab">
-        <div className="home-lab-inner">
-          <div className="home-lab-text">
-            <p className="home-lab-eyebrow">
-              THE ART OF PERSONAL FRAGRANCE
-            </p>
-
-            <h2>
-              Your Scent.<br />Your Signature.
-            </h2>
-
-            <div className="home-lab-divider" />
-
-            <p className="home-lab-description">
-              Discover the fragrance that feels like you.
-              Explore your scent preferences, find your
-              fragrance personality, and create a scent
-              experience that is uniquely yours.
-            </p>
-
-            <Link to="/my-perfume-lab" className="home-lab-btn">
-              <span>Discover My Perfume Lab</span>
-              <span className="home-lab-arrow">→</span>
+          <div className="luxury-hero-actions">
+            <Link to="/perfumes" className="luxury-primary-btn">
+              Explore Collection <span>↗</span>
             </Link>
 
-            <p className="home-lab-note">
-              EXPLORE • DISCOVER • EXPRESS
-            </p>
+            <Link to="/about" className="luxury-text-link">
+              Discover Aromiq
+            </Link>
           </div>
 
-          <div className="home-lab-decoration" aria-hidden="true">
-            <div className="home-lab-orbit home-lab-orbit-one" />
-            <div className="home-lab-orbit home-lab-orbit-two" />
-
-            <div className="home-lab-bottle">
-              <div className="home-lab-bottle-cap" />
-              <div className="home-lab-bottle-neck" />
-
-              <div className="home-lab-bottle-body">
-                <span className="home-lab-bottle-brand">AROMIQ</span>
-                <span className="home-lab-bottle-line" />
-                <span className="home-lab-bottle-small">
-                  YOUR SIGNATURE
-                </span>
-              </div>
-            </div>
-
-            <span className="home-lab-side-text">
-              FIND YOUR SIGNATURE SCENT
-            </span>
+          <div className="luxury-hero-bottom">
+            <span>01 — DISCOVER</span>
+            <span>02 — EXPERIENCE</span>
+            <span>03 — REMEMBER</span>
           </div>
+        </div>
+
+        <div className="luxury-hero-side">
+          <span>AROMIQ PERFUMES</span>
+        </div>
+
+        <div className="luxury-hero-scroll">
+          <span>SCROLL TO DISCOVER</span>
+          <i />
         </div>
       </section>
 
-      {!loading && bestPerfumes.length > 0 && (
-        <section className="best-perfume-section">
-          <div className="best-perfume-heading">
-            <p className="eyebrow">OUR SPECIAL SELECTION</p>
-            <h2 className="section-title">Best Sellers</h2>
-            <p>Discover the three fragrances selected by Aromiq.</p>
+      {/* INTRODUCTION */}
+      <section className="luxury-intro">
+        <span className="luxury-section-label">
+          WELCOME TO {STORE.name.toUpperCase()}
+        </span>
+
+        <h2>
+          More than a fragrance.
+          <br />
+          <em>A personal statement.</em>
+        </h2>
+
+        <p>
+          Every fragrance tells a story. Explore our collection
+          and discover scents selected to express your style,
+          personality and individuality.
+        </p>
+
+        <div className="luxury-intro-decoration">✦</div>
+      </section>
+
+      {/* PERFUME LAB */}
+      <section className="luxury-lab-section">
+        <div className="luxury-lab-copy">
+          <span className="luxury-section-label">
+            THE ART OF PERSONAL FRAGRANCE
+          </span>
+
+          <h2>
+            Your scent.
+            <br />
+            <em>Your signature.</em>
+          </h2>
+
+          <div className="luxury-small-line" />
+
+          <p>
+            Not sure which fragrance represents you?
+            Discover your fragrance personality, explore
+            your preferences and find a scent that feels
+            uniquely yours.
+          </p>
+
+          <Link to="/my-perfume-lab" className="luxury-primary-btn">
+            Enter My Perfume Lab <span>↗</span>
+          </Link>
+
+          <span className="luxury-lab-footer">
+            EXPLORE · DISCOVER · EXPRESS
+          </span>
+        </div>
+
+        <div className="luxury-lab-visual">
+          <div className="luxury-lab-circle luxury-circle-one" />
+          <div className="luxury-lab-circle luxury-circle-two" />
+
+          <div className="luxury-lab-bottle">
+            <div className="luxury-bottle-cap" />
+            <div className="luxury-bottle-neck" />
+
+            <div className="luxury-bottle-body">
+              <span>AROMIQ</span>
+              <i />
+              <small>YOUR SIGNATURE</small>
+            </div>
           </div>
 
-          <div className="grid best-sellers-grid">
+          <span className="luxury-lab-vertical">
+            FIND YOUR SIGNATURE SCENT
+          </span>
+        </div>
+      </section>
+
+      {/* BEST SELLERS */}
+      {!loading && bestPerfumes.length > 0 && (
+        <section className="luxury-best-section">
+          <div className="luxury-section-heading">
+            <span className="luxury-section-label">
+              THE AROMIQ SELECTION
+            </span>
+
+            <h2>Best Sellers</h2>
+
+            <p>
+              Three exceptional fragrances worth discovering.
+            </p>
+
+            <div className="luxury-heading-line" />
+          </div>
+
+          <div className="luxury-best-grid">
             {bestPerfumes.map((perfume, index) => (
-              <div className="best-perfume-card" key={perfume.id}>
-                <div className="best-perfume-label">
-                  ★ BEST SELLER {index + 1} ★
+              <div
+                className="luxury-best-card"
+                key={perfume.id}
+                style={{ "--card-index": index }}
+              >
+                <div className="luxury-best-number">
+                  0{index + 1}
+                </div>
+
+                <div className="luxury-best-label">
+                  ✦ AROMIQ SELECTION
                 </div>
 
                 <PerfumeCard
@@ -148,67 +212,105 @@ const Home = ({ onAddToCart }) => {
               </div>
             ))}
           </div>
+
+          <div className="luxury-section-bottom">
+            <Link to="/perfumes" className="luxury-outline-btn">
+              View All Perfumes <span>→</span>
+            </Link>
+          </div>
         </section>
       )}
 
+      {/* COLLECTION */}
       {!loading && featured.length > 0 && (
-        <section className="home-featured">
-          <div className="featured-heading">
-            <p className="featured-eyebrow">
-              DISCOVER OUR COLLECTION
-            </p>
+        <section className="luxury-featured-section">
+          <div className="luxury-featured-heading">
+            <div>
+              <span className="luxury-section-label">
+                FIND YOUR NEXT FAVORITE
+              </span>
 
-            <h2 className="section-title">Featured Perfumes</h2>
+              <h2>Discover the Collection</h2>
 
-            <p>
-              Explore some of our carefully selected fragrances.
-            </p>
+              <p>
+                Explore fragrances selected for every mood and moment.
+              </p>
+            </div>
+
+            <Link to="/perfumes" className="luxury-text-link">
+              Explore All <span>↗</span>
+            </Link>
           </div>
 
-          <div className="featured-marquee">
-            <div className="featured-track">
-
-              {/* First group */}
-              <div className="featured-marquee-group">
-                {featured.map((perfume) => (
-                  <div
-                    className="featured-marquee-card"
-                    key={`first-${perfume.id}`}
-                  >
-                    <PerfumeCard
-                      perfume={perfume}
-                      onAddToCart={onAddToCart}
-                    />
-                  </div>
-                ))}
+          <div className="luxury-featured-grid">
+            {featured.slice(0, 6).map((perfume, index) => (
+              <div
+                className="luxury-featured-card"
+                key={perfume.id}
+                style={{ "--card-index": index }}
+              >
+                <PerfumeCard
+                  perfume={perfume}
+                  onAddToCart={onAddToCart}
+                />
               </div>
+            ))}
+          </div>
 
-              {/* Duplicate group for seamless animation */}
-              <div className="featured-marquee-group" aria-hidden="true">
-                {featured.map((perfume) => (
-                  <div
-                    className="featured-marquee-card"
-                    key={`second-${perfume.id}`}
-                  >
-                    <PerfumeCard
-                      perfume={perfume}
-                      onAddToCart={onAddToCart}
-                    />
-                  </div>
-                ))}
-              </div>
-
-            </div>
+          <div className="luxury-featured-bottom">
+            <span>THE ART OF LEAVING AN IMPRESSION</span>
           </div>
         </section>
       )}
 
+      {/* LOADING */}
       {loading && (
-        <p className="loading-text">
-          Loading our fragrances...
-        </p>
+        <div className="luxury-loading">
+          <span>✦</span>
+          <p>Discovering our fragrances...</p>
+        </div>
       )}
-    </>
+
+      {/* EMPTY / ERROR */}
+      {!loading && featured.length === 0 && bestPerfumes.length === 0 && (
+        <div className="luxury-empty">
+          <span>✦</span>
+          <h2>{error ? "Something went wrong." : "Our collection is being prepared."}</h2>
+          <p>
+            {error
+              ? "We couldn't load our fragrances. Please try again later."
+              : "Please visit us again soon to discover our fragrances."}
+          </p>
+
+          {error && (
+            <button
+              className="luxury-outline-btn"
+              onClick={() => window.location.reload()}
+            >
+              Try Again
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* FINAL CALL TO ACTION */}
+      <section className="luxury-final-banner">
+        <span className="luxury-section-label">
+          YOUR NEXT SIGNATURE STARTS HERE
+        </span>
+
+        <h2>
+          Find the scent
+          <br />
+          <em>they remember.</em>
+        </h2>
+
+        <Link to="/perfumes" className="luxury-primary-btn">
+          Shop Aromiq <span>↗</span>
+        </Link>
+      </section>
+
+    </main>
   );
 };
 

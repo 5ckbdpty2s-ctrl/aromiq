@@ -387,9 +387,7 @@ legend {
 
 #login {max-width:420px;margin:60px auto;}
 
-/* =========================
-   AROMIQ CREATIONS
-========================= */
+/* CREATIONS */
 
 .creation-admin-section {margin-top:36px;}
 
@@ -465,6 +463,175 @@ legend {
   margin:7px 0;
 }
 
+/* ORDERS */
+
+.orders-section {margin-bottom:36px;}
+
+.orders-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.orders-summary {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+  margin:18px 0;
+}
+
+.order-stat {
+  background:#fffaf0;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px;
+}
+
+.order-stat span {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.order-stat strong {
+  display:block;
+  font-family:Georgia,serif;
+  font-size:25px;
+  color:var(--gold-dark);
+}
+
+.orders-filters {
+  display:grid;
+  grid-template-columns:1fr 220px;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.order-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:14px;
+}
+
+.order-card-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
+  margin-bottom:12px;
+}
+
+.order-number {
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.order-date {color:var(--muted);font-size:12px;}
+
+.order-status {
+  display:inline-block;
+  padding:5px 11px;
+  border-radius:20px;
+  background:#f7efe1;
+  color:var(--gold-dark);
+  font-size:12px;
+  font-weight:800;
+}
+
+.order-status.status-confirmed,
+.order-status.status-delivered {
+  background:#eaf5ea;
+  color:#2e7d32;
+}
+
+.order-status.status-cancelled {
+  background:#fdeceb;
+  color:var(--danger);
+}
+
+.order-status.status-shipped,
+.order-status.status-processing {
+  background:#eaf0fa;
+  color:#345b91;
+}
+
+.order-details {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.order-detail {
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.order-detail strong {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+
+.order-items {
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  margin-top:10px;
+}
+
+.order-items h4 {margin:0 0 8px;font-family:Georgia,serif;}
+
+.order-item-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:7px 0;
+  border-bottom:1px solid #f3eee5;
+  font-size:13px;
+}
+
+.order-item-row span:first-child {overflow-wrap:anywhere;}
+
+.order-total {
+  text-align:right;
+  font-size:19px;
+  font-weight:800;
+  color:var(--gold-dark);
+  margin-top:12px;
+}
+
+.order-note {
+  background:#fffaf0;
+  border-radius:8px;
+  padding:10px;
+  margin-top:12px;
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.order-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.order-actions select {max-width:190px;}
+
 @media(max-width:600px) {
   main {padding:16px 12px 40px;}
   .box {padding:16px;}
@@ -477,6 +644,8 @@ legend {
   .bottle-card,.product-card {padding:10px;}
   .bottle-card img,.product-card img {height:130px;}
   .creation-photo-preview {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .orders-filters {grid-template-columns:1fr;}
+  .order-card {padding:13px;}
 }
 </style>
 </head>
@@ -504,6 +673,59 @@ legend {
 </div>
 
 <div id="manager" class="hidden">
+
+  <!-- ORDERS MANAGEMENT -->
+
+  <div class="box orders-section">
+    <div class="orders-toolbar">
+      <div>
+        <h2 style="margin-bottom:4px;">Customer Orders</h2>
+        <p class="hint">View and manage customer orders.</p>
+      </div>
+      <button type="button" id="refreshOrdersBtn" class="secondary">
+        Refresh Orders
+      </button>
+    </div>
+
+    <div class="orders-summary">
+      <div class="order-stat">
+        <span>Total Orders</span>
+        <strong id="totalOrdersCount">0</strong>
+      </div>
+      <div class="order-stat">
+        <span>Pending</span>
+        <strong id="pendingOrdersCount">0</strong>
+      </div>
+      <div class="order-stat">
+        <span>Confirmed</span>
+        <strong id="confirmedOrdersCount">0</strong>
+      </div>
+      <div class="order-stat">
+        <span>Delivered</span>
+        <strong id="deliveredOrdersCount">0</strong>
+      </div>
+    </div>
+
+    <div class="orders-filters">
+      <input type="search" id="orderSearch"
+        placeholder="Search by order number or customer...">
+
+      <select id="orderStatusFilter">
+        <option value="All">All statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Processing">Processing</option>
+        <option value="Shipped">Shipped</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <p id="ordersMsg" class="msg hidden"></p>
+    <div id="ordersList">
+      <p class="hint">Orders will appear here.</p>
+    </div>
+  </div>
 
   <!-- PERFUME MANAGEMENT -->
 
@@ -750,7 +972,6 @@ legend {
         </p>
 
         <p id="creationUploadStatus" class="hint"></p>
-
         <div id="creationPreview" class="creation-photo-preview"></div>
       </fieldset>
 
@@ -798,17 +1019,16 @@ let deodorantImageUrl = "";
 let editingSprayId = null;
 let sprayImageUrl = "";
 
-// CREATIONS STATE
 let creations = [];
 let editingCreationId = null;
 let creationImageUrls = [];
 let creationUploading = false;
 
+let orders = [];
+
 const $ = id => document.getElementById(id);
 
-// =========================
 // API HELPERS
-// =========================
 
 function api(path, options = {}) {
   const headers = {
@@ -876,9 +1096,7 @@ function imagePath(url) {
   return url || PLACEHOLDER;
 }
 
-// =========================
 // LOGIN
-// =========================
 
 async function login() {
   adminKey = $("password").value;
@@ -925,11 +1143,10 @@ function openManager() {
   loadDeodorants();
   loadSprays();
   loadCreations();
+  loadOrders();
 }
 
-// =========================
 // BEST SELLER MANAGEMENT
-// =========================
 
 function getBestSellerCount() {
   return perfumes.filter(p => p.isBestInStore === true).length;
@@ -974,9 +1191,7 @@ function checkBestSellerLimit() {
   updateBestSellerCount();
 }
 
-// =========================
 // PERFUME FORM
-// =========================
 
 function updatePreview() {
   $("preview").src = imagePath(imageUrl);
@@ -1176,9 +1391,7 @@ async function uploadPhoto(file) {
   }
 }
 
-// =========================
 // PERFUME LIST
-// =========================
 
 async function loadPerfumes() {
   try {
@@ -1306,9 +1519,7 @@ async function removePerfume(p) {
   }
 }
 
-// =========================
 // BOTTLE MANAGEMENT
-// =========================
 
 function updateBottlePreview() {
   $("bottlePreview").src = imagePath(bottleImageUrl);
@@ -1520,9 +1731,7 @@ async function removeBottle(bottle) {
   }
 }
 
-// =========================
 // STORE PRODUCT HELPERS
-// =========================
 
 function updateProductPreview(type) {
   const prefix = type === "Deodorant" ? "deodorant" : "spray";
@@ -1849,9 +2058,7 @@ async function removeStoreProduct(product, type) {
   }
 }
 
-// =========================
 // AROMIQ CREATIONS
-// =========================
 
 function renderCreationPreview() {
   const box = $("creationPreview");
@@ -2174,9 +2381,374 @@ async function removeCreation(creation) {
   }
 }
 
-// =========================
+// ORDERS MANAGEMENT
+
+function orderElement(tag, className, text) {
+  const el = document.createElement(tag);
+
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+
+  return el;
+}
+
+function updateOrderSummary() {
+  $("totalOrdersCount").textContent = orders.length;
+
+  $("pendingOrdersCount").textContent =
+    orders.filter(o => o.status === "Pending").length;
+
+  $("confirmedOrdersCount").textContent =
+    orders.filter(o => o.status === "Confirmed").length;
+
+  $("deliveredOrdersCount").textContent =
+    orders.filter(o => o.status === "Delivered").length;
+}
+async function deleteOrder(id, button) {
+    const order = orders.find(o => o.id === id);
+
+    if (
+        !order ||
+        (order.status !== "Pending" &&
+         order.status !== "Cancelled")
+    ) {
+        alert("Only pending or cancelled orders can be deleted.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Permanently delete order " +
+        (order.orderNumber || "#" + order.id) +
+        "?"
+    );
+
+    if (!confirmed) return;
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = "Deleting...";
+    }
+
+    try {
+        const res = await api("/api/orders/" + id, {
+            method: "DELETE"
+        });
+
+        if (!res.ok) {
+            alert(
+                "Could not delete order: " +
+                await errorText(res)
+            );
+
+            if (button) {
+                button.disabled = false;
+                button.textContent = "Delete Order";
+            }
+
+            return;
+        }
+
+        await loadOrders();
+
+        alert("Order deleted successfully.");
+
+    } catch (error) {
+        alert("Connection error: " + error.message);
+
+        if (button) {
+            button.disabled = false;
+            button.textContent = "Delete Order";
+        }
+    }
+}
+
+async function loadOrders() {
+  const box = $("ordersList");
+  box.textContent = "Loading orders...";
+
+  try {
+    const res = await api("/api/orders");
+
+    if (res.status === 401) {
+      box.textContent = "Admin authorization failed. Please log in again.";
+      return;
+    }
+
+    if (!res.ok) {
+      box.textContent = "Could not load orders: " + await errorText(res);
+      return;
+    }
+
+    orders = await res.json();
+
+    if (!Array.isArray(orders)) orders = [];
+
+    orders.sort((a, b) =>
+      new Date(b.createdAt) - new Date(a.createdAt)
+    );
+
+    updateOrderSummary();
+    renderOrders();
+
+  } catch (error) {
+    box.textContent = "Could not connect to the server: " + error.message;
+  }
+}
+
+function formatOrderDate(value) {
+  if (!value) return "Date unavailable";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
+
+  return date.toLocaleString();
+}
+
+function getOrderItemDescription(item) {
+  let description = item.name || "Product";
+
+  if (item.brand) description += " — " + item.brand;
+  if (item.sizeMl) description += " (" + item.sizeMl + " ml)";
+
+  if (item.isCustom) {
+    description += " — Custom perfume";
+
+    if (item.bottleName) {
+      description += " | Bottle: " + item.bottleName;
+    }
+
+    if (item.gender) description += " | " + item.gender;
+    if (item.personality) description += " | " + item.personality;
+    if (item.intensity) description += " | " + item.intensity;
+
+    if (Array.isArray(item.selectedNotes) && item.selectedNotes.length) {
+      description += " | Notes: " + item.selectedNotes
+        .map(note => note.role + ": " + note.name)
+        .join(", ");
+    }
+  }
+
+  return description;
+}
+
+function renderOrders() {
+  const box = $("ordersList");
+  box.innerHTML = "";
+
+  const search = $("orderSearch").value.trim().toLowerCase();
+  const selectedStatus = $("orderStatusFilter").value;
+
+  const filtered = orders.filter(order => {
+    const matchesSearch =
+      (order.orderNumber || "").toLowerCase().includes(search) ||
+      (order.customerName || "").toLowerCase().includes(search) ||
+      (order.phone || "").toLowerCase().includes(search);
+
+    const matchesStatus =
+      selectedStatus === "All" || order.status === selectedStatus;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  if (!filtered.length) {
+    box.appendChild(orderElement(
+      "p",
+      "",
+      orders.length
+        ? "No orders match your search."
+        : "No customer orders yet."
+    ));
+    return;
+  }
+
+  filtered.forEach(order => {
+    const card = orderElement("article", "order-card");
+
+    const header = orderElement("div", "order-card-header");
+    const heading = document.createElement("div");
+
+    heading.appendChild(orderElement(
+      "div",
+      "order-number",
+      order.orderNumber || "Order #" + order.id
+    ));
+
+    heading.appendChild(orderElement(
+      "div",
+      "order-date",
+      formatOrderDate(order.createdAt)
+    ));
+
+    const statusClass = "status-" +
+      String(order.status || "pending").toLowerCase();
+
+    const status = orderElement(
+      "span",
+      "order-status " + statusClass,
+      order.status || "Pending"
+    );
+
+    header.append(heading, status);
+    card.appendChild(header);
+
+    const details = orderElement("div", "order-details");
+
+    const detailData = [
+      ["Customer", order.customerName],
+      ["Phone", order.phone],
+      ["Delivery Address", order.deliveryAddress]
+    ];
+
+    detailData.forEach(([label, value]) => {
+      const detail = orderElement("div", "order-detail");
+
+      detail.appendChild(orderElement("strong", "", label));
+      detail.appendChild(document.createTextNode(value || "Not provided"));
+
+      details.appendChild(detail);
+    });
+
+    card.appendChild(details);
+
+    const itemsBox = orderElement("div", "order-items");
+    itemsBox.appendChild(orderElement("h4", "", "Order Items"));
+
+    const items = Array.isArray(order.items) ? order.items : [];
+
+    if (!items.length) {
+      itemsBox.appendChild(orderElement("p", "hint", "No items found."));
+    }
+
+    items.forEach(item => {
+      const row = orderElement("div", "order-item-row");
+
+      const description = orderElement(
+        "span",
+        "",
+        getOrderItemDescription(item) + " × " + item.quantity
+      );
+
+      const price = orderElement(
+        "strong",
+        "",
+        "$" + Number(item.lineTotal || 0).toFixed(2)
+      );
+
+      row.append(description, price);
+      itemsBox.appendChild(row);
+    });
+
+    card.appendChild(itemsBox);
+
+    card.appendChild(orderElement(
+      "div",
+      "order-total",
+      "Total: $" + Number(order.total || 0).toFixed(2)
+    ));
+
+    if (order.note) {
+      const note = orderElement("div", "order-note");
+      note.appendChild(orderElement("strong", "", "Customer Note"));
+      note.appendChild(document.createTextNode("\n" + order.note));
+      card.appendChild(note);
+    }
+
+    const actions = orderElement("div", "order-actions");
+
+    actions.appendChild(orderElement("strong", "", "Update status:"));
+
+    const select = document.createElement("select");
+
+    [
+      "Pending",
+      "Confirmed",
+      "Processing",
+      "Shipped",
+      "Delivered",
+      "Cancelled"
+    ].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
+    });
+
+    select.value = order.status || "Pending";
+
+    const saveButton = orderElement("button", "small", "Update Status");
+
+    saveButton.type = "button";
+    saveButton.addEventListener("click", () => {
+      updateOrderStatus(order.id, select.value, saveButton);
+    });
+
+   actions.append(select, saveButton);
+
+// Show Delete button only for Pending and Cancelled orders
+if (
+    order.status === "Pending" ||
+    order.status === "Cancelled"
+) {
+    const deleteButton = orderElement(
+        "button",
+        "danger small",
+        "Delete Order"
+    );
+
+    deleteButton.type = "button";
+
+    deleteButton.addEventListener("click", () => {
+        deleteOrder(order.id, deleteButton);
+    });
+
+    actions.appendChild(deleteButton);
+}
+
+card.appendChild(actions);
+
+box.appendChild(card);
+  });
+}
+
+async function updateOrderStatus(id, status, button) {
+  const order = orders.find(o => o.id === id);
+
+  if (!order) return;
+
+  if (order.status === status) return;
+
+  if (status === "Cancelled" &&
+      !confirm("Are you sure you want to cancel this order?")) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Updating...";
+
+  try {
+    const res = await api("/api/orders/" + id + "/status", {
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({status})
+    });
+
+    if (!res.ok) {
+      alert("Could not update order: " + await errorText(res));
+      return;
+    }
+
+    await loadOrders();
+
+  } catch (error) {
+    alert("Connection error: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Update Status";
+  }
+}
+
 // EVENTS
-// =========================
 
 $("loginBtn").addEventListener("click", login);
 
@@ -2270,9 +2842,13 @@ $("creationFiles").addEventListener("change", e => {
 
 $("cancelCreationBtn").addEventListener("click", resetCreationForm);
 
-// =========================
+// Orders events
+
+$("refreshOrdersBtn").addEventListener("click", loadOrders);
+$("orderSearch").addEventListener("input", renderOrders);
+$("orderStatusFilter").addEventListener("change", renderOrders);
+
 // RESTORE LOGIN
-// =========================
 
 if (adminKey) {
   api("/api/admin/check")

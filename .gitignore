@@ -1,0 +1,27 @@
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# ASP.NET Core build files
+**/bin/
+**/obj/
+
+# Databases
+*.litedb
+*.db
+*.sqlite
+
+# Uploaded files
+backend/PerfumeApi/wwwroot/uploads/
+
+# Secrets
+**/secrets.json
+**/secrets.*.json
+
+# IDE
+.vs/
+.vscode/
+.idea/

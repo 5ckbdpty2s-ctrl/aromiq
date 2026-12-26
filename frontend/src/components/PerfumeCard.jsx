@@ -1,83 +1,177 @@
-import { useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import { imageSrc } from "../api";
 import { money } from "../config";
 
-// Props (read-only, parent -> child):
-//   perfume     = object coming from the API (has a sizes array)
-//   onAddToCart = function from App: onAddToCart(perfume, size)
 const PerfumeCard = ({ perfume, onAddToCart }) => {
-  // State: which size button is selected (index in the sizes array)
   const [selected, setSelected] = useState(0);
-  // State: true for a moment after "Add to cart" is clicked
   const [added, setAdded] = useState(false);
 
-  const sizes = perfume.sizes || [];
-  const size = sizes[selected]; // the selected size object {sizeMl, price, stock}
+  const timerRef = useRef(null);
+
+  const sizes = Array.isArray(perfume.sizes)
+    ? perfume.sizes
+    : [];
+
+  const size = sizes[selected] || sizes[0];
   const inStock = size && size.stock > 0;
 
-  function handleAdd() {
+  useEffect(() => {
+    return () => clearTimeout(timerRef.current);
+  }, []);
+
+  const handleAdd = () => {
+    if (!size || !inStock || !onAddToCart) return;
+
     onAddToCart(perfume, size);
+
     setAdded(true);
-    setTimeout(() => setAdded(false), 1200);
-  }
+
+    clearTimeout(timerRef.current);
+
+    timerRef.current = setTimeout(() => {
+      setAdded(false);
+    }, 1500);
+  };
 
   return (
-    <div className="card">
-      <div className="card-img">
+    <article className="luxury-perfume-card">
+
+      {/* PRODUCT IMAGE */}
+      <div className="luxury-card-image">
+
+        {perfume.isBestInStore && (
+          <span className="luxury-card-badge">
+            <span>✦</span> BEST SELLER
+          </span>
+        )}
+
         <img
           src={imageSrc(perfume.imageUrl)}
           alt={perfume.name}
+          loading="lazy"
           onError={(e) => {
-            e.target.onerror = null; // avoid an infinite loop
-            e.target.src = imageSrc("");
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = imageSrc("");
           }}
         />
+
+        <div className="luxury-card-image-overlay">
+          <span>AROMIQ PERFUMES</span>
+        </div>
       </div>
 
-      <div className="card-body">
-        <p className="brand">{perfume.brand}</p>
-        <h3>{perfume.name}</h3>
-        <p className="description">{perfume.description}</p>
+      {/* PRODUCT INFORMATION */}
+      <div className="luxury-card-content">
 
-        {/* One button per size; clicking changes state -> price updates */}
-        <div className="sizes">
-          {sizes.map((s, index) => (
-            <button
-              key={s.sizeMl}
-              className={index === selected ? "size-btn active" : "size-btn"}
-              onClick={() => setSelected(index)}
-            >
-              {s.sizeMl} ml
-            </button>
-          ))}
+        <div className="luxury-card-heading">
+          <span className="luxury-card-brand">
+            {perfume.brand || "AROMIQ COLLECTION"}
+          </span>
+
+          <span className="luxury-card-symbol">✦</span>
         </div>
 
-        {size ? (
-          <>
-            <p className="price">{money(size.price)}</p>
-            {/* Conditional rendering with ternaries (Week 2) */}
-            <p className={size.stock === 0 ? "stock out" : size.stock < 5 ? "stock low" : "stock"}>
-              {size.stock === 0
-                ? "Out of stock"
-                : size.stock < 5
-                ? `Only ${size.stock} left`
-                : `In stock: ${size.stock}`}
-            </p>
-          </>
-        ) : (
-          <p className="stock out">No sizes available</p>
+        <h3 className="luxury-card-name">
+          {perfume.name}
+        </h3>
+
+        <p className="luxury-card-description">
+          {perfume.description || "Discover your signature fragrance."}
+        </p>
+
+        <div className="luxury-card-divider" />
+
+        {/* SIZE SELECTION */}
+        <div className="luxury-size-section">
+          <span className="luxury-size-label">
+            SELECT SIZE
+          </span>
+
+          <div className="luxury-size-options">
+            {sizes.map((s, index) => (
+              <button
+                type="button"
+                key={`${s.sizeMl}-${index}`}
+                className={
+                  index === selected
+                    ? "luxury-size-btn active"
+                    : "luxury-size-btn"
+                }
+                onClick={() => setSelected(index)}
+                aria-pressed={index === selected}
+              >
+                {s.sizeMl} ml
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* PRICE AND STOCK */}
+        <div className="luxury-card-purchase">
+
+          {size ? (
+            <>
+              <div className="luxury-price-area">
+                <span className="luxury-price-label">
+                  PRICE
+                </span>
+
+                <span className="luxury-card-price">
+                  {money(size.price)}
+                </span>
+              </div>
+
+              <span
+                className={
+                  size.stock === 0
+                    ? "luxury-stock out"
+                    : size.stock < 5
+                    ? "luxury-stock low"
+                    : "luxury-stock"
+                }
+              >
+                <span className="luxury-stock-dot" />
+
+                {size.stock === 0
+                  ? "Out of stock"
+                  : size.stock < 5
+                  ? `Only ${size.stock} left`
+                  : "Available"}
+              </span>
+            </>
+          ) : (
+            <span className="luxury-stock out">
+              No sizes available
+            </span>
+          )}
+
+        </div>
+
+        {/* ADD TO CART */}
+        {onAddToCart && (
+          <button
+            type="button"
+            className={`luxury-add-btn ${added ? "added" : ""}`}
+            onClick={handleAdd}
+            disabled={!inStock || !size}
+          >
+            {added ? (
+              <>
+                <span>✓</span> ADDED TO CART
+              </>
+            ) : !size || !inStock ? (
+              "CURRENTLY UNAVAILABLE"
+            ) : (
+              <>
+                ADD TO CART <span>↗</span>
+              </>
+            )}
+          </button>
         )}
 
-        {onAddToCart &&
-          (inStock ? (
-            <button className={added ? "btn btn-added" : "btn"} onClick={handleAdd}>
-              {added ? "Added to cart ✓" : "Add to cart"}
-            </button>
-          ) : (
-            <span className="btn btn-disabled">Unavailable</span>
-          ))}
       </div>
-    </div>
+    </article>
   );
 };
 

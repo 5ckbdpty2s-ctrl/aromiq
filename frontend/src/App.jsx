@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -43,7 +44,9 @@ function App() {
 
     const key = isStoreProduct
       ? `${productType}-${product.id}`
-      : `Perfume-${product.id}-${size.sizeMl}`;
+      : product.isCustom
+        ? `Custom-${product.id}-${size.sizeMl}`
+        : `Perfume-${product.id}-${size.sizeMl}`;
 
     const price = isStoreProduct
       ? Number(product.price)
@@ -73,21 +76,32 @@ function App() {
         ...currentCart,
         {
           key,
-          id: product.id,
+          id: product.isCustom ? null : product.id,
+
           name: product.name,
           brand: product.brand,
           imageUrl: product.imageUrl,
           description: product.description || "",
+
           productType,
           sizeMl: isStoreProduct ? null : size.sizeMl,
+
           price,
           stock,
           qty: 1,
+
           isCustom: product.isCustom || false,
+
           gender: product.gender || "",
           personality: product.personality || "",
           intensity: product.intensity || "",
+
           selectedNotes: product.selectedNotes || null,
+
+          // Custom perfume bottle information
+          bottleId: product.bottleId || null,
+          bottleName: product.bottleName || "",
+          bottleImageUrl: product.bottleImageUrl || "",
         },
       ];
     });

@@ -1262,3 +1262,1106 @@
     font-size: 20px;
   }
 }
+
+/* =========================================================
+   AROMIQ PERFUME LAB — LUXURY EXPERIENCE
+========================================================= */
+
+.lab-page {
+  --lab-wine: #260817;
+  --lab-plum: #651638;
+  --lab-gold: #c49a58;
+  --lab-cream: #f8f4ee;
+  --lab-text: #382632;
+  --lab-muted: #8b7d83;
+  --lab-border: rgba(38, 8, 23, 0.13);
+
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 90px;
+  background: #fcfaf7;
+  color: var(--lab-text);
+  font-family: "DM Sans", sans-serif;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.lab-page .lab-hero {
+  position: relative;
+  min-height: 480px;
+  padding: 100px 25px 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  color: #fffaf4;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(196,154,88,.13), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(165,47,89,.2), transparent 35%),
+    linear-gradient(125deg, #260817, #42152e 60%, #260817);
+}
+
+.lab-page .lab-hero::before,
+.lab-page .lab-hero::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(196,154,88,.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lab-page .lab-hero::before {
+  top: -230px;
+  left: -100px;
+}
+
+.lab-page .lab-hero::after {
+  right: -180px;
+  bottom: -250px;
+  width: 480px;
+  height: 480px;
+}
+
+.lab-page .lab-eyebrow {
+  position: relative;
+  z-index: 1;
+  color: #d9b77f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.lab-page .lab-hero h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 24px auto 18px;
+  color: #fffaf4;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 500;
+  line-height: .98;
+}
+
+.lab-page .lab-hero p {
+  position: relative;
+  z-index: 1;
+  color: rgba(255,250,244,.72);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.lab-page .lab-start-button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 22px;
+  padding: 16px 27px;
+  border: 1px solid #c49a58;
+  color: #f8e7c9;
+  background: transparent;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: .3s ease;
+}
+
+.lab-page .lab-start-button:hover {
+  color: #260817;
+  background: #d9b77f;
+  transform: translateY(-3px);
+}
+
+/* =========================================================
+   BUILDER CONTAINER
+========================================================= */
+
+.lab-page .lab-builder {
+  width: min(1120px, calc(100% - 40px));
+  margin: 65px auto 0;
+}
+
+.lab-page .lab-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 13px;
+  color: var(--lab-wine);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.lab-page .lab-progress strong {
+  color: #a77c49;
+  font-size: 10px;
+}
+
+.lab-page .lab-progress-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e9e0d8;
+}
+
+.lab-page .lab-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #651638, #c49a58);
+  transition: width .5s ease;
+}
+
+/* =========================================================
+   STEPS
+========================================================= */
+
+.lab-page .lab-step {
+  margin-top: 45px;
+  padding: 35px;
+  border: 1px solid var(--lab-border);
+  background: #fffefa;
+  box-shadow: 0 10px 35px rgba(38,8,23,.035);
+  animation: labStepAppear .6s ease both;
+}
+
+.lab-page .lab-step-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.lab-page .lab-step-heading > span,
+.lab-page .lab-bottle-selection-heading > span {
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(196,154,88,.65);
+  border-radius: 50%;
+  color: #a77c49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 21px;
+}
+
+.lab-page .lab-step-heading h2 {
+  margin: 0 0 7px;
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.lab-page .lab-step-heading p {
+  margin: 0;
+  color: var(--lab-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   GENERAL CHOICE CARDS
+========================================================= */
+
+.lab-page .lab-choice-grid {
+  display: grid;
+  gap: 15px;
+}
+
+.lab-page .gender-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lab-page .lab-choice-card,
+.lab-page .lab-personality-card,
+.lab-page .lab-intensity-card {
+  position: relative;
+  min-width: 0;
+  padding: 25px 17px;
+  border: 1px solid var(--lab-border);
+  background: #fcfaf7;
+  color: var(--lab-text);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color .3s ease,
+    background .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.lab-page .lab-choice-card:hover,
+.lab-page .lab-personality-card:hover,
+.lab-page .lab-intensity-card:hover {
+  transform: translateY(-4px);
+  border-color: #c49a58;
+  box-shadow: 0 10px 25px rgba(38,8,23,.07);
+}
+
+.lab-page .lab-choice-card.selected,
+.lab-page .lab-personality-card.selected,
+.lab-page .lab-intensity-card.selected {
+  border-color: #a77c49;
+  background: #f5eee5;
+  box-shadow: inset 0 0 0 1px #a77c49;
+}
+
+.lab-page .lab-choice-symbol {
+  display: block;
+  margin-bottom: 13px;
+  color: #b58b54;
+  font-family: Georgia, serif;
+  font-size: 35px;
+}
+
+.lab-page .lab-choice-card strong,
+.lab-page .lab-personality-card strong,
+.lab-page .lab-intensity-card strong {
+  display: block;
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 24px;
+}
+
+.lab-page .lab-choice-card small,
+.lab-page .lab-personality-card small {
+  display: block;
+  margin-top: 7px;
+  color: var(--lab-muted);
+  font-size: 10px;
+}
+
+/* =========================================================
+   PERSONALITY
+========================================================= */
+
+.lab-page .personality-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lab-page .lab-personality-card {
+  min-height: 145px;
+  padding: 20px 12px;
+}
+
+.lab-page .lab-personality-card > span {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 27px;
+}
+
+/* =========================================================
+   NOTE SUMMARY
+========================================================= */
+
+.lab-page .lab-note-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.lab-page .lab-note-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 19px;
+  border: 1px solid var(--lab-border);
+  background: #f8f4ee;
+}
+
+.lab-page .lab-note-summary-item strong {
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+}
+
+.lab-page .lab-note-summary-item > span {
+  color: #a77c49;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lab-page .lab-note-summary-item small {
+  color: var(--lab-muted);
+  font-size: 10px;
+}
+
+.lab-page .lab-hint {
+  padding: 20px;
+  border-left: 3px solid #c49a58;
+  background: #f8f4ee;
+  color: var(--lab-muted);
+  font-size: 12px;
+}
+
+/* =========================================================
+   NOTE CATEGORIES
+========================================================= */
+
+.lab-page .lab-note-categories {
+  display: grid;
+  gap: 25px;
+}
+
+.lab-page .lab-note-category {
+  padding: 24px;
+  border: 1px solid var(--lab-border);
+  background: #fffefa;
+}
+
+.lab-page .lab-note-category-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.lab-page .lab-note-category-heading h3 {
+  margin: 0 0 5px;
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 27px;
+}
+
+.lab-page .lab-note-category-heading p {
+  margin: 0;
+  color: var(--lab-muted);
+  font-size: 11px;
+}
+
+.lab-page .lab-note-category-heading > strong {
+  color: #a77c49;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.lab-page .lab-note-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.lab-page .lab-note-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border: 1px solid #e6dcd2;
+  border-radius: 3px;
+  background: #fcfaf7;
+  color: #55434e;
+  cursor: pointer;
+  font-size: 11px;
+  transition: .25s ease;
+}
+
+.lab-page .lab-note-chip > span {
+  color: #b58b54;
+  font-size: 14px;
+}
+
+.lab-page .lab-note-chip:hover:not(:disabled) {
+  border-color: #a77c49;
+  background: #f7efe5;
+}
+
+.lab-page .lab-note-chip.selected {
+  border-color: #651638;
+  background: #651638;
+  color: white;
+}
+
+.lab-page .lab-note-chip.selected > span {
+  color: #e9c995;
+}
+
+.lab-page .lab-note-chip:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   INTENSITY
+========================================================= */
+
+.lab-page .intensity-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lab-page .lab-intensity-card {
+  text-align: left;
+  padding: 25px;
+}
+
+.lab-page .lab-intensity-card p {
+  min-height: 38px;
+  margin: 10px 0 20px;
+  color: var(--lab-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.lab-page .lab-intensity-card > span {
+  color: #bd9254;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+/* =========================================================
+   PERFUME NAME
+========================================================= */
+
+.lab-page .lab-name-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #a77c49;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.lab-page .lab-name-input {
+  width: 100%;
+  max-width: 650px;
+  padding: 17px 18px;
+  border: 1px solid #ded2c7;
+  border-radius: 0;
+  outline: none;
+  background: #fcfaf7;
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  transition: .3s ease;
+}
+
+.lab-page .lab-name-input:focus {
+  border-color: #a77c49;
+  box-shadow: 0 0 0 3px rgba(196,154,88,.12);
+}
+
+.lab-page .lab-name-input::placeholder {
+  color: #b8aeb1;
+  font-style: italic;
+}
+
+/* =========================================================
+   ERROR AND REVEAL BUTTON
+========================================================= */
+
+.lab-page .lab-error {
+  margin-top: 25px;
+  padding: 15px 18px;
+  border-left: 3px solid #a52f59;
+  background: #f9edf1;
+  color: #9b2850;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.lab-page .lab-reveal-button {
+  width: 100%;
+  min-height: 62px;
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #260817;
+  background: #260817;
+  color: #f8e7c9;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: .3s ease;
+}
+
+.lab-page .lab-reveal-button:hover {
+  border-color: #c49a58;
+  background: #651638;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(38,8,23,.15);
+}
+
+.lab-page .lab-reveal-button span {
+  color: #d9b77f;
+  font-size: 18px;
+}
+
+/* =========================================================
+   REVEAL SECTION
+========================================================= */
+
+.lab-page .lab-reveal {
+  margin-top: 55px;
+  padding: 40px;
+  border: 1px solid rgba(196,154,88,.4);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(196,154,88,.12), transparent 30%),
+    #f8f3ec;
+  animation: labRevealAppear .7s ease both;
+}
+
+.lab-page .lab-reveal-heading {
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--lab-border);
+  text-align: center;
+}
+
+.lab-page .lab-reveal-heading > span,
+.lab-page .lab-reveal-label {
+  color: #a77c49;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.lab-page .lab-reveal-heading h2 {
+  margin: 12px 0 7px;
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(36px, 5vw, 55px);
+  font-weight: 500;
+}
+
+.lab-page .lab-reveal-heading p {
+  color: var(--lab-muted);
+  font-size: 12px;
+}
+
+.lab-page .lab-reveal-content {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 45px;
+  align-items: center;
+  padding: 35px 0;
+}
+
+.lab-page .lab-bottle-preview {
+  min-height: 340px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fffefa;
+}
+
+.lab-page .lab-bottle-preview img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+}
+
+.lab-page .lab-preview-bottle-name {
+  margin-top: 10px;
+  color: #8b6b51;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+}
+
+.lab-page .lab-reveal-details h3 {
+  margin: 12px 0;
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 30px;
+}
+
+.lab-page .lab-intensity-result {
+  color: var(--lab-muted);
+  font-size: 12px;
+}
+
+.lab-page .lab-intensity-result strong {
+  color: #a77c49;
+}
+
+.lab-page .lab-reveal-details h4 {
+  margin: 27px 0 13px;
+  color: #a77c49;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.lab-page .lab-reveal-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--lab-border);
+  color: #55434e;
+  font-size: 12px;
+}
+
+.lab-page .lab-reveal-note > span {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c49a58;
+  border-radius: 50%;
+  color: #a77c49;
+  font-size: 10px;
+}
+
+/* =========================================================
+   BOTTLE SELECTION
+========================================================= */
+
+.lab-page .lab-bottle-selection {
+  padding-top: 30px;
+  border-top: 1px solid var(--lab-border);
+}
+
+.lab-page .lab-bottle-selection-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.lab-page .lab-bottle-selection-heading h3 {
+  margin: 0 0 6px;
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 29px;
+}
+
+.lab-page .lab-bottle-selection-heading p {
+  margin: 0;
+  color: var(--lab-muted);
+  font-size: 11px;
+}
+
+.lab-page .lab-bottle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.lab-page .lab-bottle-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--lab-border);
+  background: #fffefa;
+  cursor: pointer;
+  text-align: center;
+  transition: .3s ease;
+}
+
+.lab-page .lab-bottle-card:hover {
+  transform: translateY(-4px);
+  border-color: #c49a58;
+}
+
+.lab-page .lab-bottle-card.selected {
+  border-color: #a77c49;
+  background: #f5eee5;
+  box-shadow: inset 0 0 0 1px #a77c49;
+}
+
+.lab-page .lab-bottle-card-image {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  background: #f7f2eb;
+}
+
+.lab-page .lab-bottle-card-image img {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  object-fit: contain;
+}
+
+.lab-page .lab-bottle-card > strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+}
+
+.lab-page .lab-bottle-card > span {
+  display: block;
+  margin-top: 9px;
+  color: #a77c49;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.lab-page .lab-selected-bottle {
+  margin-top: 18px;
+  color: var(--lab-muted);
+  font-size: 11px;
+}
+
+.lab-page .lab-selected-bottle strong {
+  color: var(--lab-wine);
+}
+
+.lab-page .lab-bottle-message,
+.lab-page .lab-bottle-error {
+  padding: 17px;
+  background: #fffefa;
+  color: var(--lab-muted);
+  font-size: 12px;
+}
+
+.lab-page .lab-bottle-error {
+  color: #a52f59;
+}
+
+/* =========================================================
+   SIZE AND CART
+========================================================= */
+
+.lab-page .lab-size-section {
+  margin-top: 35px;
+  padding-top: 30px;
+  border-top: 1px solid var(--lab-border);
+}
+
+.lab-page .lab-size-section h3 {
+  margin: 0 0 20px;
+  color: var(--lab-wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 29px;
+}
+
+.lab-page .lab-size-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.lab-page .lab-size-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 19px 22px;
+  border: 1px solid var(--lab-border);
+  background: #fffefa;
+  color: var(--lab-wine);
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.lab-page .lab-size-card.selected {
+  border-color: #a77c49;
+  background: #f5eee5;
+  box-shadow: inset 0 0 0 1px #a77c49;
+}
+
+.lab-page .lab-size-card strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 24px;
+}
+
+.lab-page .lab-size-card span {
+  color: #a77c49;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lab-page .lab-cart-button {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 25px;
+  border: 1px solid #260817;
+  background: #260817;
+  color: #f8e7c9;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  transition: .3s ease;
+}
+
+.lab-page .lab-cart-button:hover:not(:disabled) {
+  background: #651638;
+  border-color: #c49a58;
+}
+
+.lab-page .lab-cart-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.lab-page .lab-success {
+  margin-top: 17px;
+  padding: 15px;
+  border: 1px solid #b8d5bf;
+  background: #edf7ef;
+  color: #326b40;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes labStepAppear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes labRevealAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .lab-page .personality-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lab-page .lab-bottle-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lab-page .lab-reveal {
+    padding: 28px;
+  }
+
+  .lab-page .lab-reveal-content {
+    gap: 25px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .lab-page {
+    padding-bottom: 50px;
+  }
+
+  .lab-page .lab-hero {
+    min-height: 410px;
+    padding: 75px 22px;
+  }
+
+  .lab-page .lab-hero h1 {
+    font-size: 48px;
+  }
+
+  .lab-page .lab-hero p {
+    font-size: 12px;
+  }
+
+  .lab-page .lab-builder {
+    width: calc(100% - 24px);
+    margin-top: 35px;
+  }
+
+  .lab-page .lab-progress {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .lab-page .lab-progress strong {
+    font-size: 8px;
+  }
+
+  .lab-page .lab-step {
+    margin-top: 22px;
+    padding: 22px 16px;
+  }
+
+  .lab-page .lab-step-heading {
+    gap: 13px;
+    margin-bottom: 23px;
+  }
+
+  .lab-page .lab-step-heading > span,
+  .lab-page .lab-bottle-selection-heading > span {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .lab-page .lab-step-heading h2 {
+    font-size: 27px;
+  }
+
+  .lab-page .lab-step-heading p {
+    font-size: 10px;
+  }
+
+  .lab-page .gender-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-page .lab-choice-card {
+    padding: 16px;
+  }
+
+  .lab-page .lab-choice-symbol {
+    margin-bottom: 5px;
+    font-size: 27px;
+  }
+
+  .lab-page .personality-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-page .lab-personality-card {
+    min-height: 125px;
+    padding: 15px 8px;
+  }
+
+  .lab-page .lab-note-summary {
+    gap: 7px;
+  }
+
+  .lab-page .lab-note-summary-item {
+    padding: 12px 9px;
+  }
+
+  .lab-page .lab-note-summary-item strong {
+    font-size: 19px;
+  }
+
+  .lab-page .lab-note-summary-item small {
+    font-size: 8px;
+  }
+
+  .lab-page .lab-note-category {
+    padding: 17px 12px;
+  }
+
+  .lab-page .lab-note-category-heading h3 {
+    font-size: 23px;
+  }
+
+  .lab-page .lab-note-category-heading p {
+    font-size: 9px;
+  }
+
+  .lab-page .lab-note-chip {
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+
+  .lab-page .intensity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-page .lab-intensity-card {
+    padding: 17px;
+  }
+
+  .lab-page .lab-intensity-card p {
+    min-height: 0;
+    margin-bottom: 10px;
+  }
+
+  .lab-page .lab-name-input {
+    font-size: 19px;
+  }
+
+  .lab-page .lab-reveal-button {
+    padding: 14px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .lab-page .lab-reveal {
+    padding: 22px 15px;
+  }
+
+  .lab-page .lab-reveal-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .lab-page .lab-bottle-preview {
+    min-height: 260px;
+  }
+
+  .lab-page .lab-bottle-preview img {
+    height: 240px;
+  }
+
+  .lab-page .lab-bottle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lab-page .lab-bottle-card-image {
+    height: 125px;
+  }
+
+  .lab-page .lab-size-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-page .lab-size-card {
+    padding: 15px;
+  }
+
+  .lab-page .lab-bottle-selection-heading h3 {
+    font-size: 24px;
+  }
+
+  .lab-page .lab-bottle-selection-heading p {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-page *,
+  .lab-page *::before,
+  .lab-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

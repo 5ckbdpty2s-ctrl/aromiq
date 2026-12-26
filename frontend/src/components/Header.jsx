@@ -1,7 +1,12 @@
+
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
-import { Link } from "react-router-dom";
 
 const Header = ({ title, tagline, cartCount }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
   const menu = [
     { label: "Home", to: "/" },
     { label: "Perfumes", to: "/perfumes" },
@@ -13,21 +18,56 @@ const Header = ({ title, tagline, cartCount }) => {
     },
   ];
 
+  // Close the mobile menu whenever the user changes page.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
   return (
-    <header className="header">
-      <div className="container header-inner">
-        <div className="brand-block">
-          <h1>{title}</h1>
-          <p className="tagline">{tagline}</p>
-        </div>
+    <header className="header luxury-header">
+      <div className="luxury-header-inner">
 
-        <div className="header-navigation">
-          <Navbar items={menu} />
+        {/* BRAND */}
+        <Link to="/" className="luxury-brand">
+          <span className="luxury-brand-name">
+            {title || "AROMIQ PERFUMES"}
+          </span>
 
-          <Link className="lab-nav-link" to="/my-perfume-lab">
-            ✨ My Perfume Lab
+          <span className="luxury-brand-tagline">
+            {tagline || "THE ART OF FRAGRANCE"}
+          </span>
+        </Link>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          className={`luxury-menu-toggle ${menuOpen ? "is-open" : ""}`}
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((previous) => !previous)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        {/* NAVIGATION */}
+        <div className={`luxury-navigation ${menuOpen ? "menu-open" : ""}`}>
+          <Navbar
+            items={menu}
+            onNavigate={() => setMenuOpen(false)}
+          />
+
+          <Link
+            className="luxury-lab-link"
+            to="/my-perfume-lab"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span className="lab-star">✦</span>
+            My Perfume Lab
           </Link>
         </div>
+
       </div>
     </header>
   );

@@ -2,88 +2,109 @@
 import { useEffect, useState } from "react";
 import { API_HOST, imageSrc } from "../api";
 
+
 /* =====================================
    CREATION CARD
 ===================================== */
 
-const CreationCard = ({ creation }) => {
+const CreationCard = ({ creation, index }) => {
   const photos = Array.isArray(creation.imageUrls)
     ? creation.imageUrls.filter(Boolean)
     : [];
 
-  // First uploaded photo stays fixed.
-  const mainPhoto = photos[0];
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
 
-  // Remaining photos appear in the gallery.
-  const galleryPhotos = photos.slice(1);
-
-  // Selected gallery photo.
-  const [selectedGalleryPhoto, setSelectedGalleryPhoto] =
-    useState(null);
+  const selectedPhoto = photos[selectedPhotoIndex] || photos[0];
 
   return (
-    <div className="creation-item">
+    <article
+      className="aromiq-creation-card"
+      style={{ "--card-index": index }}
+    >
+      {/* MAIN IMAGE */}
+      <div className="aromiq-creation-visual">
+        <div className="aromiq-creation-image-frame">
+          {selectedPhoto ? (
+            <img
+              key={selectedPhoto}
+              className="aromiq-creation-main-image"
+              src={imageSrc(selectedPhoto)}
+              alt={creation.name}
+              loading="lazy"
+              draggable="false"
+            />
+          ) : (
+            <div className="aromiq-creation-no-image">
+              <span>A</span>
+              <small>AROMIQ PERFUMES</small>
+            </div>
+          )}
+        </div>
 
-      {/* BOX 1: FIXED MAIN PHOTO */}
-      <div className="creation-main-photo">
-        {mainPhoto ? (
-          <img
-            src={imageSrc(mainPhoto)}
-            alt={creation.name}
-          />
-        ) : (
-          <div className="creation-no-image">
-            AROMIQ
-          </div>
-        )}
+        <div className="aromiq-creation-image-caption">
+          <span>AROMIQ</span>
+          <span>NO. {String(index + 1).padStart(2, "0")}</span>
+        </div>
       </div>
 
-      {/* BOX 2: SWIPEABLE GALLERY */}
-      {galleryPhotos.length > 0 && (
-        <div className="creation-gallery-wrapper">
+      {/* THUMBNAIL GALLERY */}
+      {photos.length > 1 && (
+        <div className="aromiq-creation-gallery">
+          <div className="aromiq-creation-gallery-heading">
+            <span>EXPLORE THE DETAILS</span>
+            <span>{photos.length} PHOTOS</span>
+          </div>
 
-          <div className="creation-gallery">
-            {galleryPhotos.map((photo, index) => (
+          <div
+            className="aromiq-creation-thumbnails"
+            aria-label={`${creation.name} photos`}
+          >
+            {photos.map((photo, photoIndex) => (
               <button
                 type="button"
-                key={`${photo}-${index}`}
-                className={`creation-thumbnail ${
-                  selectedGalleryPhoto === index
-                    ? "selected"
-                    : ""
+                key={`${photo}-${photoIndex}`}
+                className={`aromiq-creation-thumbnail ${
+                  selectedPhotoIndex === photoIndex ? "active" : ""
                 }`}
-                onClick={() =>
-                  setSelectedGalleryPhoto(index)
-                }
-                aria-label={`Select photo ${index + 2}`}
-                aria-pressed={selectedGalleryPhoto === index}
+                onClick={() => setSelectedPhotoIndex(photoIndex)}
+                aria-label={`Show photo ${photoIndex + 1}`}
+                aria-pressed={selectedPhotoIndex === photoIndex}
               >
                 <img
                   src={imageSrc(photo)}
-                  alt={`${creation.name} photo ${index + 2}`}
+                  alt={`${creation.name} view ${photoIndex + 1}`}
                   loading="lazy"
                   draggable="false"
                 />
               </button>
             ))}
           </div>
-
         </div>
       )}
 
-      {/* CREATION DETAILS */}
-      <div className="creation-info">
+      {/* DETAILS */}
+      <div className="aromiq-creation-details">
+        <span className="aromiq-creation-brand">
+          AROMIQ PERFUMES
+        </span>
+
         <h3>{creation.name}</h3>
 
-        {creation.description && (
+        <div className="aromiq-creation-divider">
+          <span />
+        </div>
+
+        {creation.description ? (
           <p>{creation.description}</p>
+        ) : (
+          <p className="aromiq-creation-default-description">
+            A creation presented with the signature touch of Aromiq.
+          </p>
         )}
       </div>
-
-    </div>
+    </article>
   );
 };
-
 
 /* =====================================
    AROMIQ CREATIONS PAGE
@@ -95,10 +116,16 @@ const AromiqCreations = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function loadCreations() {
       try {
+        setLoading(true);
+        setError("");
+
         const response = await fetch(
-          `${API_HOST}/api/creations`
+          `${API_HOST}/api/creations`,
+          { signal: controller.signal }
         );
 
         if (!response.ok) {
@@ -109,74 +136,140 @@ const AromiqCreations = () => {
 
         const data = await response.json();
 
-        setCreations(
-          Array.isArray(data) ? data : []
-        );
-
+        setCreations(Array.isArray(data) ? data : []);
       } catch (err) {
-        setError(
-          err.message || "Something went wrong."
-        );
+        if (err.name !== "AbortError") {
+          setError(err.message || "Something went wrong.");
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
 
     loadCreations();
+
+    return () => controller.abort();
   }, []);
 
   return (
-    <section className="creations-page">
+    <main className="aromiq-creations-page">
 
-      {/* PAGE HEADING */}
-      <div className="creations-heading">
-        <span className="creations-eyebrow">
-          THE ART OF AROMIQ
-        </span>
+      {/* EDITORIAL HERO */}
+      <section className="aromiq-creations-hero">
+        <div className="aromiq-creations-hero-content">
+          <span className="aromiq-creations-eyebrow">
+            THE ART OF AROMIQ
+          </span>
 
-        <h2>Aromiq Creations</h2>
+          <h1>
+            Beyond Fragrance.
+            <span> A Personal Creation.</span>
+          </h1>
+
+          <p>
+            Discover the world of Aromiq Creations, where every detail
+            reflects our passion for fragrance, individuality and elegance.
+          </p>
+
+          <div className="aromiq-creations-hero-bottom">
+            <span className="aromiq-hero-line" />
+            <span>DISCOVER OUR COLLECTION</span>
+          </div>
+        </div>
+
+        <div className="aromiq-creations-hero-decoration">
+          <div className="aromiq-hero-circle aromiq-hero-circle-one" />
+          <div className="aromiq-hero-circle aromiq-hero-circle-two" />
+
+          <div className="aromiq-hero-monogram">
+            <span>A</span>
+            <small>AROMIQ</small>
+          </div>
+        </div>
+
+        <div className="aromiq-creations-hero-number">
+          <span>01</span>
+          <span>—</span>
+          <span>COLLECTION</span>
+        </div>
+      </section>
+
+      {/* COLLECTION INTRO */}
+      <section className="aromiq-creations-intro">
+        <div>
+          <span className="aromiq-section-label">
+            OUR CREATIONS
+          </span>
+
+          <h2>
+            A collection of
+            <span> distinctive moments.</span>
+          </h2>
+        </div>
 
         <p>
-          Discover our special creations,
-          thoughtfully presented by Aromiq Perfumes.
+          Explore each creation through its details, presentation and
+          unique character. Every piece has its own story.
         </p>
-      </div>
+      </section>
 
       {/* LOADING */}
       {loading && (
-        <p className="creations-message">
-          Loading creations...
-        </p>
+        <div className="aromiq-creations-status">
+          <span className="aromiq-loading-spinner" />
+          <p>Discovering our creations...</p>
+        </div>
       )}
 
       {/* ERROR */}
       {!loading && error && (
-        <p className="creations-message creations-error">
-          {error}
-        </p>
+        <div className="aromiq-creations-status aromiq-creations-error">
+          <span>!</span>
+          <p>{error}</p>
+        </div>
       )}
 
       {/* EMPTY */}
       {!loading && !error && creations.length === 0 && (
-        <p className="creations-message">
-          Our creations are coming soon.
-          Stay connected with Aromiq.
-        </p>
-      )}
-
-      {/* CREATIONS */}
-      {!loading && !error && creations.length > 0 && (
-        <div className="creations-grid">
-          {creations.map((creation) => (
-            <CreationCard
-              key={creation.id}
-              creation={creation}
-            />
-          ))}
+        <div className="aromiq-creations-empty">
+          <span className="aromiq-empty-monogram">A</span>
+          <h3>Something beautiful is coming.</h3>
+          <p>
+            Our creations are being prepared. Stay connected with Aromiq.
+          </p>
         </div>
       )}
 
-    </section>
+      {/* CREATION GRID */}
+      {!loading && !error && creations.length > 0 && (
+        <section className="aromiq-creations-collection">
+          <div className="aromiq-creations-grid">
+            {creations.map((creation, index) => (
+              <CreationCard
+                key={creation.id}
+                creation={creation}
+                index={index}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* FOOTER MESSAGE */}
+      {!loading && !error && creations.length > 0 && (
+        <section className="aromiq-creations-footer">
+          <span>AROMIQ PERFUMES</span>
+          <h2>
+            Every creation
+            <span> tells a story.</span>
+          </h2>
+          <p>Discover your own signature.</p>
+        </section>
+      )}
+
+    </main>
   );
 };
 
